@@ -284,7 +284,7 @@
             viscTitle: "Pelkistetty viskositeetti–lämpötiladiagrammi (lähde: Bosch Rexroth, Selection diagram)",
             viscCaption: "Huomaa logaritmiasteikko: VG 32 saavuttaa kavitaatiorajan n. −13 °C:ssa; EN 590 kesälaatu on vain 6 mm²/s @ 40 °C.",
             isoStatTitle: "Miksi öljyn puhtaus ratkaisee?",
-            isoStatBody: "80 % öljyvoideltujen koneiden virhetoiminnoista (M. Kattelus) – ja hydrauliikassa Neste Oilin mukaan jopa 90 % vioista – johtuu epäpuhtauksista.",
+            isoStatBody: "80 % öljyvoideltujen koneiden virhetoiminnoista – ja hydrauliikassa Neste Oilin mukaan jopa 90 % vioista – johtuu epäpuhtauksista.",
             isoWearTitle: "Kuluminen & hiukkaskoot",
             isoWearBody: "2–5 µm hiukkaset jäävät kiinni venttiili- ja laakerivälyksiin aiheuttaen hioutumista. Vesi kiihdyttää kemiallista kulumista ja ruostumista.",
             isoStdTitle: "ISO 4406/1999 viitekoot",
@@ -384,7 +384,7 @@
             certBody: "Kaivinkoneen kaksoispumpun ristiinsäädön toimintaketju (solmut 01–05) suoritettu hyväksytysti. Tehotase pysyy alle 100 kW rajan (168 L/min / 98,8 kW)."
           }
         ],
-        copyright: "© 2026 Teemu Pisto – Sallittu opetuskäyttöön (ei kaupalliseen uudelleenmyyntiin). Lähteet: Bosch Rexroth (Selection diagram), Markus Kattelus (Öljyn puhtaus / ISO 4406)."
+        copyright: "© 2026 Teemu Pisto – Sallittu opetuskäyttöön (ei kaupalliseen uudelleenmyyntiin). Lähteet: Bosch Rexroth (Selection diagram), ISO 4406."
       },
       en: {
         title: "Piston Pump – Dual-Pump Action Chain",
@@ -420,7 +420,7 @@
             viscTitle: "Simplified Viscosity–Temperature Diagram (source: Bosch Rexroth Selection diagram)",
             viscCaption: "Note the log scale: VG 32 hits cavitation risk around −13 °C; EN 590 summer diesel is only 6 mm²/s @ 40 °C.",
             isoStatTitle: "Why oil cleanliness matters",
-            isoStatBody: "80% of failures in oil-lubricated machines (M. Kattelus) – and up to 90% in hydraulics (Neste Oil note) – are caused by contaminants.",
+            isoStatBody: "80% of failures in oil-lubricated machines – and up to 90% in hydraulics (Neste Oil note) – are caused by contaminants.",
             isoWearTitle: "Wear & particle sizes",
             isoWearBody: "2–5 µm particles get trapped in valve and bearing clearances causing abrasion. Water accelerates chemical wear and rust.",
             isoStdTitle: "ISO 4406/1999 reference sizes",
@@ -520,7 +520,7 @@
             certBody: "Excavator dual-pump cross-sensing action chain (Nodes 01–05) completed successfully. Power balance stays below 100 kW (168 L/min / 98.8 kW)."
           }
         ],
-        copyright: "© 2026 Teemu Pisto – Permitted for educational use (non-commercial redistribution). Sources: Bosch Rexroth (Selection diagram), Markus Kattelus (Oil Cleanliness / ISO 4406)."
+        copyright: "© 2026 Teemu Pisto – Permitted for educational use (non-commercial redistribution). Sources: Bosch Rexroth (Selection diagram), ISO 4406."
       }
     };
 
@@ -633,33 +633,24 @@
       const viscContent = `
         <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;color:#e2e8f0;">${node.viscTitle}</div>
         <svg viewBox="0 0 580 185" width="100%" role="img" aria-label="${node.viscTitle}">
-          <!-- Axes -->
           <rect x="70" y="18" width="480" height="128" fill="#111827" stroke="#475569" stroke-width="1.2" />
-          <!-- v_opt band (16-36 mm2/s) -->
           <rect x="70" y="76" width="480" height="32" fill="rgba(34,197,94,0.18)" stroke="rgba(34,197,94,0.45)" stroke-dasharray="4 3" />
           <text x="542" y="96" text-anchor="end" fill="#86efac" font-size="10.5" font-weight="700">ν_opt: 16–36 mm²/s</text>
-          <!-- Cold cavitation zone -->
           <rect x="70" y="18" width="480" height="24" fill="rgba(239,68,68,0.16)" />
           <text x="542" y="34" text-anchor="end" fill="#fca5a5" font-size="10" font-weight="700">~1000+ mm²/s (cavitation)</text>
-          <!-- VG 32 line -->
           <line x1="112" y1="22" x2="490" y2="128" stroke="#38bdf8" stroke-width="2.4" />
           <text x="195" y="46" fill="#7dd3fc" font-size="10.5" font-weight="700">VG 32 (−13 °C!)</text>
-          <!-- VG 46 line -->
           <line x1="145" y1="22" x2="530" y2="118" stroke="#f97316" stroke-width="2.4" />
           <text x="415" y="84" fill="#fdba74" font-size="10.5" font-weight="700">VG 46</text>
-          <!-- EN 590 diesel reference -->
           <circle cx="333" cy="138" r="4" fill="#fde047" />
           <text x="342" y="140" fill="#fde047" font-size="9.5">EN 590 (6 mm²/s @ 40 °C)</text>
-          <!-- Active temp line -->
           <line x1="${markerX}" y1="18" x2="${markerX}" y2="146" stroke="${state.oilTemp >= 50 && state.oilTemp <= 60 ? '#22c55e' : '#eab308'}" stroke-width="2" stroke-dasharray="3 2" />
           <text x="${markerX}" y="13" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">${state.oilTemp} °C</text>
-          <!-- Y labels (log scale indication) -->
           <text x="64" y="32" text-anchor="end" fill="#94a3b8" font-size="9.5">1000</text>
           <text x="64" y="64" text-anchor="end" fill="#94a3b8" font-size="9.5">100</text>
           <text x="64" y="96" text-anchor="end" fill="#86efac" font-size="9.5">20–36</text>
           <text x="64" y="136" text-anchor="end" fill="#94a3b8" font-size="9.5">5–6</text>
           <text x="16" y="85" text-anchor="middle" fill="#94a3b8" font-size="9.5" transform="rotate(-90 16 85)">mm²/s (log)</text>
-          <!-- X labels -->
           <text x="85" y="162" text-anchor="middle" fill="#94a3b8" font-size="9.5">−20 °C</text>
           <text x="209" y="162" text-anchor="middle" fill="#94a3b8" font-size="9.5">10 °C</text>
           <text x="333" y="162" text-anchor="middle" fill="#94a3b8" font-size="9.5">40 °C</text>
