@@ -32,11 +32,7 @@
       line-height: 1.5;
       padding: 20px 14px 48px;
     }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1060px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -50,290 +46,119 @@
       padding: 18px 20px;
       margin-bottom: 18px;
     }
-
-    h1 {
-      margin: 0 0 4px;
-      font-size: 1.35rem;
-      line-height: 1.25;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    h1 { margin: 0 0 4px; font-size: 1.35rem; line-height: 1.25; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
     .lang-switch {
-      display: flex;
-      gap: 6px;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      display: flex; gap: 6px; background: var(--bg);
+      padding: 4px; border-radius: 10px; border: 1px solid var(--border);
     }
-
     .lang-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: 0.15s;
+      border: 0; background: transparent; color: var(--muted);
+      font-weight: 700; padding: 7px 14px; border-radius: 7px; cursor: pointer;
     }
-
-    .lang-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
+    .lang-btn.active { background: var(--accent); color: #fff; }
 
     .stepper {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 8px; margin-bottom: 18px;
     }
-
     .step-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 8px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-      transition: 0.2s;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 8px; text-align: center;
+      font-size: 0.82rem; color: var(--muted);
     }
+    .step-pill strong { display: block; font-size: 0.95rem; margin-bottom: 2px; color: var(--text); }
+    .step-pill.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(249,115,22,0.25); }
+    .step-pill.done { border-color: var(--ok); background: var(--ok-bg); color: var(--text); }
 
-    .step-pill strong {
-      display: block;
-      font-size: 0.95rem;
-      margin-bottom: 2px;
-      color: var(--text);
-    }
-
-    .step-pill.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.25);
-    }
-
-    .step-pill.done {
-      border-color: var(--ok);
-      background: var(--ok-bg);
-      color: var(--text);
-    }
-
-    .grid-main {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
+    .grid-main { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; align-items: start; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
     }
-
-    .card h2 {
-      margin: 0 0 6px;
-      font-size: 1.2rem;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .card h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+      display: inline-block; font-size: 0.78rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; background: var(--surface-2);
+      color: var(--text); border: 1px solid var(--border);
     }
-
-    .badge.interface {
-      border-color: var(--accent);
-      color: #fdba74;
-    }
+    .badge.interface { border-color: var(--accent); color: #fdba74; }
 
     .poka-box {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin: 14px 0;
-      font-size: 0.9rem;
+      background: var(--warn-bg); border: 1px solid var(--warn);
+      border-radius: 10px; padding: 12px 14px; margin: 14px 0; font-size: 0.9rem;
     }
-
-    .poka-box strong {
-      color: #fde047;
-    }
+    .poka-box strong { color: #fde047; }
 
     .diagram-box {
-      margin: 14px 0;
-      padding: 12px;
-      background: #0b1220;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow-x: auto;
+      margin: 14px 0; padding: 12px; background: #0b1220;
+      border: 1px solid var(--border); border-radius: 10px; overflow-x: auto;
     }
-
     .diagram-tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px;
     }
-
     .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); padding: 7px 13px; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
     }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .diagram-caption { font-size: 0.81rem; color: var(--muted); margin-top: 8px; text-align: center; }
 
-    .tab-btn:hover { color: var(--text); }
-    .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    .iso-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px;
     }
-
-    .diagram-caption {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 8px;
-      text-align: center;
+    .iso-card {
+      background: #1e293b; border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 0.84rem;
+    }
+    .iso-card strong { color: #fdba74; display: block; margin-bottom: 3px; }
+    .iso-ref {
+      margin-top: 10px; padding: 9px 11px; border-radius: 8px;
+      background: rgba(56,189,248,0.1); border: 1px solid #38bdf8;
+      font-size: 0.82rem; color: #bae6fd;
     }
 
     .control-group {
-      margin: 14px 0;
-      padding: 14px;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      margin: 14px 0; padding: 14px; background: rgba(15,23,42,0.45);
+      border: 1px solid var(--border); border-radius: 10px;
     }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-      font-weight: 600;
+    label { display: block; font-size: 0.9rem; margin-bottom: 6px; font-weight: 600; }
+    input[type="text"], input[type="number"], input[type="range"] { width: 100%; }
+    input[type="text"], input[type="number"] {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.95rem;
     }
+    .checkbox-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; cursor: pointer; }
+    .checkbox-row input { width: 18px; height: 18px; accent-color: var(--accent); }
 
-    input[type="text"],
-    input[type="number"],
-    input[type="range"] {
-      width: 100%;
-    }
-
-    input[type="text"],
-    input[type="number"] {
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-
-    .checkbox-row input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 9px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 10px 16px; border-radius: 9px; font-size: 0.92rem; font-weight: 600; cursor: pointer;
     }
-
-    .btn:hover:not(:disabled) { filter: brightness(1.1); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
-    .btn.success {
-      background: var(--ok);
-      border-color: var(--ok);
-      color: #052e16;
-    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.success { background: var(--ok); border-color: var(--ok); color: #052e16; }
 
-    .status-msg {
-      margin-top: 12px;
-      padding: 11px 13px;
-      border-radius: 9px;
-      font-size: 0.9rem;
-      border: 1px solid transparent;
-    }
+    .status-msg { margin-top: 12px; padding: 11px 13px; border-radius: 9px; font-size: 0.9rem; border: 1px solid transparent; }
     .status-msg.ok { background: var(--ok-bg); border-color: var(--ok); color: #bbf7d0; }
     .status-msg.err { background: var(--err-bg); border-color: var(--err); color: #fecaca; }
-    .status-msg.info { background: rgba(56, 189, 248, 0.12); border-color: #38bdf8; color: #bae6fd; }
+    .status-msg.info { background: rgba(56,189,248,0.12); border-color: #38bdf8; color: #bae6fd; }
 
     .test-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 8px;
-      background: rgba(15, 23, 42, 0.35);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      margin-bottom: 8px; background: rgba(15,23,42,0.35);
     }
-    .test-item.done {
-      border-color: var(--ok);
-      background: var(--ok-bg);
-    }
+    .test-item.done { border-color: var(--ok); background: var(--ok-bg); }
 
     .metric {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-      font-size: 0.92rem;
+      display: flex; justify-content: space-between; padding: 8px 0;
+      border-bottom: 1px solid rgba(148,163,184,0.2); font-size: 0.92rem;
     }
     .metric:last-child { border-bottom: 0; }
     .metric-val { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -341,47 +166,29 @@
     .metric-val.good { color: #86efac; }
 
     .formula {
-      margin-top: 10px;
-      padding: 10px;
-      background: var(--bg);
-      border-radius: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.86rem;
-      text-align: center;
-      color: #fde68a;
-      border: 1px solid var(--border);
+      margin-top: 10px; padding: 10px; background: var(--bg); border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem;
+      text-align: center; color: #fde68a; border: 1px solid var(--border);
     }
 
     .certificate {
-      border: 2px solid var(--ok);
-      background: var(--ok-bg);
-      border-radius: var(--radius);
-      padding: 20px;
-      text-align: center;
+      border: 2px solid var(--ok); background: var(--ok-bg);
+      border-radius: var(--radius); padding: 20px; text-align: center;
     }
-
     .cert-student {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 10px 0 12px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.35);
-      border: 1px solid rgba(34, 197, 94, 0.45);
+      font-size: 1.15rem; font-weight: 700; margin: 10px 0 12px; padding: 10px 14px;
+      border-radius: 8px; background: rgba(15,23,42,0.35); border: 1px solid rgba(34,197,94,0.45);
     }
 
     footer {
-      margin-top: 22px;
-      padding: 14px 18px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.84rem;
-      text-align: center;
+      margin-top: 22px; padding: 14px 18px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.84rem; text-align: center;
     }
 
     @media (max-width: 820px) {
       .grid-main { grid-template-columns: 1fr; }
       .stepper { grid-template-columns: repeat(2, 1fr); }
+      .iso-grid { grid-template-columns: 1fr; }
     }
     @media print {
       body { background: #fff; color: #000; }
@@ -413,30 +220,12 @@
       <div>
         <div class="card">
           <h2 id="telemetry-title"></h2>
-          <div class="metric">
-            <span id="lbl-pmax"></span>
-            <span class="metric-val">100.0 kW</span>
-          </div>
-          <div class="metric">
-            <span id="lbl-eta"></span>
-            <span class="metric-val">0.85</span>
-          </div>
-          <div class="metric">
-            <span id="lbl-pressure"></span>
-            <span class="metric-val" id="val-pressure">300 bar</span>
-          </div>
-          <div class="metric">
-            <span id="lbl-qallowed"></span>
-            <span class="metric-val">170 L/min (85 + 85)</span>
-          </div>
-          <div class="metric">
-            <span id="lbl-qcurrent"></span>
-            <span class="metric-val" id="val-qcurrent">200 L/min</span>
-          </div>
-          <div class="metric">
-            <span id="lbl-pcurrent"></span>
-            <span class="metric-val bad" id="val-pcurrent">117.6 kW (+17.6 kW)</span>
-          </div>
+          <div class="metric"><span id="lbl-pmax"></span><span class="metric-val">100.0 kW</span></div>
+          <div class="metric"><span id="lbl-eta"></span><span class="metric-val">0.85</span></div>
+          <div class="metric"><span id="lbl-pressure"></span><span class="metric-val">300 bar</span></div>
+          <div class="metric"><span id="lbl-qallowed"></span><span class="metric-val">170 L/min (85 + 85)</span></div>
+          <div class="metric"><span id="lbl-qcurrent"></span><span class="metric-val" id="val-qcurrent">200 L/min</span></div>
+          <div class="metric"><span id="lbl-pcurrent"></span><span class="metric-val bad" id="val-pcurrent">117.6 kW (+17.6 kW)</span></div>
           <div class="formula">P_hyd = (p × Q_total) / (600 × η_t)</div>
         </div>
 
@@ -457,18 +246,13 @@
     const PARAMETERS = {
       maxEnginePowerKw: 100,
       totalEfficiency: 0.85,
-      testPressureBar: 300,
-      lightLoadPressureBar: 150,
-      oilTempMinC: 50,
-      oilTempMaxC: 60,
-      allowedTotalFlowLpm: 170,
-      faultTotalFlowLpm: 200
+      testPressureBar: 300
     };
 
     const I18N = {
       fi: {
         title: "Piston Pump – Kaksoispumpun Toimintaketju",
-        subtitle: "Ristiinsäädön vianhaku ja Poka-Yoke-varmistus (nollavirhemalli)",
+        subtitle: "Ristiinsäädön vianhaku, öljyn kunto (ISO 4406) ja Poka-Yoke-varmistus",
         telemetryTitle: "Tehotase ja mittaustiedot",
         lblPmax: "Moottorin maksimiteho (P_max)",
         lblEta: "Kokonaishyötysuhde (η_t)",
@@ -490,16 +274,29 @@
         nodes: [
           {
             id: "N01",
-            short: "01 Lämpötila",
-            title: "Solmu 01: Alkukunto ja lämpötila",
-            interface: "Öljysäiliö / ympäristö",
-            desc: "Varmista hydrauliöljyn lämpötila (50–60 °C) ja öljytaso ennen paine- tai virtausmittauksia.",
-            poka: "Estä mittaus kylmällä öljyllä (< 50 °C), koska viskositeetti vääristää kuristimen toimintaa.",
+            short: "01 Öljy & Lämpö",
+            title: "Solmu 01: Alkukunto, viskositeetti ja öljyn puhtaus",
+            interface: "Öljysäiliö / huohotin / suodatus",
+            desc: "Tarkista hydrauliöljyn lämpötila (50–60 °C), öljytaso ja puhtaus (ISO 4406) ennen paine- tai virtausmittauksia.",
+            poka: "Estä mittaus kylmällä öljyllä (< 50 °C) ja varmista suodatus: 80–90 % vioista johtuu epäpuhtauksista.",
+            tabVisc: "Viskositeetti (log-asteikko)",
+            tabIso4406: "Öljyn puhtaus (ISO 4406)",
+            viscTitle: "Pelkistetty viskositeetti–lämpötiladiagrammi (lähde: Bosch Rexroth, Selection diagram)",
+            viscCaption: "Huomaa logaritmiasteikko: VG 32 saavuttaa kavitaatiorajan n. −13 °C:ssa; EN 590 kesälaatu on vain 6 mm²/s @ 40 °C.",
+            isoStatTitle: "Miksi öljyn puhtaus ratkaisee?",
+            isoStatBody: "80 % öljyvoideltujen koneiden virhetoiminnoista (M. Kattelus) – ja hydrauliikassa Neste Oilin mukaan jopa 90 % vioista – johtuu epäpuhtauksista.",
+            isoWearTitle: "Kuluminen & hiukkaskoot",
+            isoWearBody: "2–5 µm hiukkaset jäävät kiinni venttiili- ja laakerivälyksiin aiheuttaen hioutumista. Vesi kiihdyttää kemiallista kulumista ja ruostumista.",
+            isoStdTitle: "ISO 4406/1999 viitekoot",
+            isoStdBody: "4 µm / 6 µm / 14 µm (esim. 19/17/14 ≈ 450 000 / 120 000 / 14 000 hiukkasta). Vertailu: bakteeri 2 µm, punasolu 8 µm, hius 70 µm.",
+            isoFieldTitle: "Kenttäesimerkki (UCC Laser CM, 28.05.2018)",
+            isoFieldBody: "Ajopiiri (Test 088): ISO 19/16/10  |  Työpiiri (Test 089): ISO 18/15/12",
+            isoPrevent: "Suojaus: huohotinsuodatin kunnossa, huuhtelu ennen käyttöönottoa, männänvarsien pyyhkijöiden tarkistus, liitosten suojaus ja täyttö suodattimen läpi.",
             tempLabel: "Hydrauliöljyn lämpötila (°C):",
-            levelLabel: "Öljytaso on tarkistettu ja oikealla alueella",
-            errTemp: "Lämpötila ei ole alueella 50–60 °C. Lämmitä tai jäähdytä öljy ennen jatkamista.",
-            errLevel: "Kuittaa öljytason tarkistus (Poka-Yoke-vaatimus).",
-            okMsg: "Mittausolosuhteet kunnossa (50–60 °C, öljytaso OK). Portti avattu."
+            levelLabel: "Öljytaso tarkistettu ja suodattimet/huohotin OK",
+            errTemp: "Lämpötila ei ole alueella 50–60 °C. Säädä öljy optimaaliselle viskositeettialueelle.",
+            errLevel: "Kuittaa öljytason ja suodatuksen tarkistus (Poka-Yoke-vaatimus).",
+            okMsg: "Mittausolosuhteet kunnossa (50–60 °C, viskositeetti ja puhtaus tarkistettu)."
           },
           {
             id: "N02",
@@ -531,12 +328,12 @@
             short: "04 Muunnos",
             title: "Solmu 04: Muunnos (kara ja vinolevy)",
             interface: "Säätökara / vaimennuskuristin / vinolevy",
-            desc: "Suorita kaikki kolme ristiinkuormitustestiä ja tutki vaimennuskuristimen sijaintia molemmissa kaavionäkymissä ennen huoltoa.",
+            desc: "Suorita ristiinkuormitustestit A–C ja tutki vaimennuskuristimen sijaintia (ISO 1219 / Akaan vaakunan muuriankkuri 90° kierrettynä).",
             poka: "Estä koko pumpun vaihto: kuormita P1 ja P2 erikseen ja ristiin vian paikantamiseksi.",
             tabBlock: "Lohkokaavio",
             tabIso: "ISO 1219",
             svgTitle: "Pelkistetty rajapintakaavio: vaimennuskuristimen sijainti",
-            isoTitle: "ISO 1219 -hydrauliikkakaavio: ristiinsäätö ja kiinteä kuristin",
+            isoTitle: "ISO 1219 -hydrauliikkakaavio (pumpputyypistä riippuen tarkat kanavat vaihtelevat)",
             svgMain: "Pääpaine p1 / p2",
             svgPort: "Mittausnippa",
             svgNode3: "(Solmu 03)",
@@ -556,9 +353,9 @@
             isoOutOk: "Q_kok = 168 L/min (98,8 kW)",
             isoOutFault: "Q_kok = 200 L/min (117,6 kW!)",
             svgCaptionIdle: "Klikkaa vaimennuskuristinta nähdäksesi sen roolin rajapinnassa.",
-            svgCaptionFault: "Vika paikannettu! Osittain tukkeutunut kuristin viivästyttää signaalia säätökaralle.",
+            svgCaptionFault: "Vika paikannettu! Epäpuhtauksien tukkima kuristin viivästyttää signaalia säätökaralle.",
             svgCaptionOk: "Kuristin puhdas: painesignaali kulkee tasaisesti ja vinolevy kääntyy viiveettä.",
-            orificeInfo: "Vaimennuskuristin tasaa painepiikkejä mittausnipan (Solmu 03) ja säätökaran välillä. Tukkeutuessaan se viivästyttää karan liikettä, vaikka ulkoinen painemittari näyttäisi normaalia 300 bar lukemaa.",
+            orificeInfo: "Vaimennuskuristin tasaa painepiikkejä mittausnipan (Solmu 03) ja säätökaran välillä. Öljyn epäpuhtaudet (2–5 µm / hartsi) tukkivat tai jumittavat sen helposti, vaikka ulkoinen mittari näyttäisi normaalia 300 bar lukemaa.",
             tests: [
               { id: "A", label: "Testi A: Vain P1 = 300 bar", result: "Q2 pienenee hitaasti ja takertelee." },
               { id: "B", label: "Testi B: Vain P2 = 300 bar", result: "Q1 pienenee normaalisti." },
@@ -587,11 +384,11 @@
             certBody: "Kaivinkoneen kaksoispumpun ristiinsäädön toimintaketju (solmut 01–05) suoritettu hyväksytysti. Tehotase pysyy alle 100 kW rajan (168 L/min / 98,8 kW)."
           }
         ],
-        copyright: "© 2026 Teemu Pisto – Tekijänoikeuslauseke: Tämä materiaali ja simulaattori on tarkoitettu vapaaseen ja sallittuun opetuskäyttöön (ei kaupalliseen uudelleenmyyntiin)."
+        copyright: "© 2026 Teemu Pisto – Sallittu opetuskäyttöön (ei kaupalliseen uudelleenmyyntiin). Lähteet: Bosch Rexroth (Selection diagram), Markus Kattelus (Öljyn puhtaus / ISO 4406)."
       },
       en: {
         title: "Piston Pump – Dual-Pump Action Chain",
-        subtitle: "Cross-Sensing Troubleshooting & Poka-Yoke Verification (zero-defect model)",
+        subtitle: "Cross-Sensing Troubleshooting, Oil Cleanliness (ISO 4406) & Poka-Yoke Verification",
         telemetryTitle: "Power Balance & Telemetry",
         lblPmax: "Max Engine Power (P_max)",
         lblEta: "Total Efficiency (η_t)",
@@ -613,16 +410,29 @@
         nodes: [
           {
             id: "N01",
-            short: "01 Temp",
-            title: "Node 01: Baseline & Temperature",
-            interface: "Oil tank / environment",
-            desc: "Verify hydraulic oil temperature (50–60 °C) and oil level before taking pressure or flow readings.",
-            poka: "Block measurement with cold oil (< 50 °C) because viscosity distorts orifice behavior.",
+            short: "01 Oil & Temp",
+            title: "Node 01: Baseline, Viscosity & Oil Cleanliness",
+            interface: "Oil tank / breather / filtration",
+            desc: "Verify oil temperature (50–60 °C), level, and cleanliness (ISO 4406) before pressure or flow measurements.",
+            poka: "Block measurement with cold oil (< 50 °C) and verify filtration: 80–90% of failures stem from contamination.",
+            tabVisc: "Viscosity (log scale)",
+            tabIso4406: "Oil Cleanliness (ISO 4406)",
+            viscTitle: "Simplified Viscosity–Temperature Diagram (source: Bosch Rexroth Selection diagram)",
+            viscCaption: "Note the log scale: VG 32 hits cavitation risk around −13 °C; EN 590 summer diesel is only 6 mm²/s @ 40 °C.",
+            isoStatTitle: "Why oil cleanliness matters",
+            isoStatBody: "80% of failures in oil-lubricated machines (M. Kattelus) – and up to 90% in hydraulics (Neste Oil note) – are caused by contaminants.",
+            isoWearTitle: "Wear & particle sizes",
+            isoWearBody: "2–5 µm particles get trapped in valve and bearing clearances causing abrasion. Water accelerates chemical wear and rust.",
+            isoStdTitle: "ISO 4406/1999 reference sizes",
+            isoStdBody: "4 µm / 6 µm / 14 µm (e.g., 19/17/14 ≈ 450k / 120k / 14k particles). Reference: bacteria 2 µm, red blood cell 8 µm, hair 70 µm.",
+            isoFieldTitle: "Field example (UCC Laser CM, 28 May 2018)",
+            isoFieldBody: "Drive circuit (Test 088): ISO 19/16/10  |  Work circuit (Test 089): ISO 18/15/12",
+            isoPrevent: "Prevention: healthy breather filter, flushing before startup, wiper seal inspection, cap open ports, filter-fill new oil.",
             tempLabel: "Hydraulic oil temperature (°C):",
-            levelLabel: "Oil level checked and within specification",
-            errTemp: "Temperature is outside 50–60 °C. Warm up or cool down the oil before proceeding.",
-            errLevel: "Confirm the oil level check (Poka-Yoke requirement).",
-            okMsg: "Measurement conditions verified (50–60 °C, oil level OK). Gate unlocked."
+            levelLabel: "Oil level checked and filters/breather OK",
+            errTemp: "Temperature is outside 50–60 °C. Adjust oil into optimal viscosity range.",
+            errLevel: "Confirm the oil level and filtration check (Poka-Yoke requirement).",
+            okMsg: "Baseline conditions verified (50–60 °C, viscosity and cleanliness checked)."
           },
           {
             id: "N02",
@@ -654,12 +464,12 @@
             short: "04 Conversion",
             title: "Node 04: Conversion (Spool & Swashplate)",
             interface: "Control spool / damping orifice / swashplate",
-            desc: "Run all three cross-load tests and inspect the damping orifice location in both diagram views before servicing.",
+            desc: "Run cross-load tests A–C and inspect the damping orifice location (ISO 1219 curved restriction symbol).",
             poka: "Block full pump replacement: load P1 and P2 individually and together to isolate the fault.",
             tabBlock: "Block Diagram",
             tabIso: "ISO 1219",
             svgTitle: "Simplified Interface Diagram: Damping Orifice Location",
-            isoTitle: "ISO 1219 Hydraulic Schematic: Cross-Sensing & Fixed Orifice",
+            isoTitle: "ISO 1219 Hydraulic Schematic (exact passages vary by pump type)",
             svgMain: "Main pressure p1 / p2",
             svgPort: "Test port",
             svgNode3: "(Node 03)",
@@ -679,9 +489,9 @@
             isoOutOk: "Q_total = 168 L/min (98.8 kW)",
             isoOutFault: "Q_total = 200 L/min (117.6 kW!)",
             svgCaptionIdle: "Click the damping orifice to inspect its role in the interface.",
-            svgCaptionFault: "Fault isolated! A partially clogged orifice delays the signal reaching the spool.",
+            svgCaptionFault: "Fault isolated! Contaminants clogging the orifice delay the signal reaching the spool.",
             svgCaptionOk: "Orifice clean: signal flows smoothly and the swashplate adjusts without delay.",
-            orificeInfo: "The damping orifice dampens pressure spikes between the test port (Node 03) and the control spool. When clogged, it delays spool movement even though the external gauge reads a normal 300 bar.",
+            orificeInfo: "The damping orifice dampens pressure spikes between test port M (Node 03) and the spool. Oil contaminants (2–5 µm / varnish) easily clog or stick it even while the external gauge reads 300 bar.",
             tests: [
               { id: "A", label: "Test A: Only P1 = 300 bar", result: "Q2 decreases slowly and sticks." },
               { id: "B", label: "Test B: Only P2 = 300 bar", result: "Q1 decreases normally." },
@@ -697,8 +507,8 @@
             short: "05 Verify",
             title: "Node 05: Verification & Handover",
             interface: "Main line / drive shaft",
-            desc: "Confirm under combined load (p1 = p2 = 300 bar) that both flow and engine speed stay within limits, and enter the student's name for the certificate.",
-            poka: "Sign-off requires the student's name, flow (≤ 170 L/min), and stable RPM recorded in the same test run.",
+            desc: "Confirm under combined load (p1 = p2 = 300 bar) that both flow and engine speed stay within limits, and enter the student's name.",
+            poka: "Sign-off requires student name, flow (≤ 170 L/min), and stable RPM in the same run.",
             studentNameLabel: "Student Name (for certificate):",
             studentPlaceholder: "First Last",
             errName: "Enter the student's name before confirming the certificate (Poka-Yoke requirement).",
@@ -710,13 +520,14 @@
             certBody: "Excavator dual-pump cross-sensing action chain (Nodes 01–05) completed successfully. Power balance stays below 100 kW (168 L/min / 98.8 kW)."
           }
         ],
-        copyright: "© 2026 Teemu Pisto – Copyright Notice: This material and simulator are permitted for educational use (non-commercial redistribution)."
+        copyright: "© 2026 Teemu Pisto – Permitted for educational use (non-commercial redistribution). Sources: Bosch Rexroth (Selection diagram), Markus Kattelus (Oil Cleanliness / ISO 4406)."
       }
     };
 
     let state = {
       lang: "fi",
       currentIdx: 0,
+      n01Tab: "visc",
       diagramTab: "block",
       completed: [false, false, false, false, false],
       oilTemp: 55,
@@ -736,179 +547,148 @@
       logs: []
     };
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
     }
-
-    function calcPower(p, q, eta = PARAMETERS.totalEfficiency) {
-      return (p * q) / (600 * eta);
-    }
-
+    function calcPower(p, q, eta = PARAMETERS.totalEfficiency) { return (p * q) / (600 * eta); }
     function setLanguage(lang) {
-      state.lang = lang;
-      document.documentElement.lang = lang;
+      state.lang = lang; document.documentElement.lang = lang;
       document.getElementById("btn-fi").classList.toggle("active", lang === "fi");
       document.getElementById("btn-en").classList.toggle("active", lang === "en");
       render();
     }
-
-    function setDiagramTab(tab) {
-      state.diagramTab = tab;
-      render();
-    }
-
-    function addLog(text) {
-      const time = new Date().toLocaleTimeString();
-      state.logs.unshift(`[${time}] ${text}`);
-    }
-
+    function setN01Tab(tab) { state.n01Tab = tab; render(); }
+    function setDiagramTab(tab) { state.diagramTab = tab; render(); }
+    function addLog(text) { state.logs.unshift(`[${new Date().toLocaleTimeString()}] ${text}`); }
     function resetSimulator() {
       const lang = state.lang;
-      state = {
-        lang,
-        currentIdx: 0,
-        diagramTab: "block",
-        completed: [false, false, false, false, false],
-        oilTemp: 55,
-        oilLevelOk: false,
-        n02Choice: null,
-        mainP: 300,
-        sigP: 300,
-        noDelay: false,
-        testsDone: { A: false, B: false, C: false },
-        repaired: false,
-        studentName: "",
-        verifyFlow: 168,
-        verifyRpmOk: false,
-        finished: false,
-        activeFlow: 200,
-        feedback: null,
-        logs: []
-      };
+      state = { lang, currentIdx:0, n01Tab:"visc", diagramTab:"block", completed:[false,false,false,false,false],
+        oilTemp:55, oilLevelOk:false, n02Choice:null, mainP:300, sigP:300, noDelay:false,
+        testsDone:{A:false,B:false,C:false}, repaired:false, studentName:"", verifyFlow:168,
+        verifyRpmOk:false, finished:false, activeFlow:200, feedback:null, logs:[] };
       render();
     }
-
-    function goNext() {
-      if (state.currentIdx < 4 && state.completed[state.currentIdx]) {
-        state.currentIdx++;
-        state.feedback = null;
-        render();
-      }
-    }
-
-    function showOrificeInfo() {
-      state.feedback = { type: "info", text: I18N[state.lang].nodes[3].orificeInfo };
-      render();
-    }
+    function goNext() { if (state.currentIdx < 4 && state.completed[state.currentIdx]) { state.currentIdx++; state.feedback = null; render(); } }
+    function showOrificeInfo() { state.feedback = { type:"info", text:I18N[state.lang].nodes[3].orificeInfo }; render(); }
 
     function verifyN01() {
       const t = I18N[state.lang].nodes[0];
       const temp = Number(document.getElementById("n01-temp").value);
       const lvl = document.getElementById("n01-level").checked;
-      state.oilTemp = temp;
-      state.oilLevelOk = lvl;
-      if (temp < 50 || temp > 60) {
-        state.feedback = { type: "err", text: t.errTemp };
-      } else if (!lvl) {
-        state.feedback = { type: "err", text: t.errLevel };
-      } else {
-        state.completed[0] = true;
-        state.feedback = { type: "ok", text: t.okMsg };
-        addLog(`N01 OK (${temp} °C)`);
-      }
+      state.oilTemp = temp; state.oilLevelOk = lvl;
+      if (temp < 50 || temp > 60) state.feedback = { type:"err", text:t.errTemp };
+      else if (!lvl) state.feedback = { type:"err", text:t.errLevel };
+      else { state.completed[0] = true; state.feedback = { type:"ok", text:t.okMsg }; addLog(`N01 OK (${temp} °C)`); }
       render();
     }
-
     function chooseN02(isOk) {
       const t = I18N[state.lang].nodes[1];
       state.n02Choice = isOk ? "ok" : "fault";
-      if (isOk) {
-        state.completed[1] = true;
-        state.feedback = { type: "ok", text: t.okMsg };
-        addLog("N02 OK (Engine RPM stable)");
-      } else {
-        state.completed[1] = false;
-        state.feedback = { type: "err", text: t.errMsg };
-        addLog("N02 DIVERT -> Engine check");
-      }
+      state.completed[1] = isOk;
+      state.feedback = { type: isOk ? "ok" : "err", text: isOk ? t.okMsg : t.errMsg };
+      addLog(isOk ? "N02 OK (Engine RPM stable)" : "N02 DIVERT -> Engine check");
       render();
     }
-
     function verifyN03() {
       const t = I18N[state.lang].nodes[2];
       const mp = Number(document.getElementById("n03-main").value);
       const sp = Number(document.getElementById("n03-sig").value);
       const nd = document.getElementById("n03-delay").checked;
-      state.mainP = mp;
-      state.sigP = sp;
-      state.noDelay = nd;
-      if (Math.abs(mp - sp) > 10 || !nd) {
-        state.completed[2] = false;
-        state.feedback = { type: "err", text: t.errMsg };
-        addLog(`N03 FAULT (Δ=${Math.abs(mp - sp)} bar)`);
-      } else {
-        state.completed[2] = true;
-        state.feedback = { type: "ok", text: t.okMsg };
-        addLog(`N03 OK (${mp}/${sp} bar)`);
-      }
+      state.mainP = mp; state.sigP = sp; state.noDelay = nd;
+      if (Math.abs(mp - sp) > 10 || !nd) { state.completed[2] = false; state.feedback = { type:"err", text:t.errMsg }; addLog(`N03 FAULT (Δ=${Math.abs(mp-sp)} bar)`); }
+      else { state.completed[2] = true; state.feedback = { type:"ok", text:t.okMsg }; addLog(`N03 OK (${mp}/${sp} bar)`); }
       render();
     }
-
     function runCrossTest(id) {
-      state.testsDone[id] = true;
-      addLog(`N04 Cross-load Test ${id}`);
-      const allDone = state.testsDone.A && state.testsDone.B && state.testsDone.C;
-      if (allDone && !state.repaired) {
-        state.feedback = { type: "info", text: I18N[state.lang].nodes[3].repairRequiredMsg };
-      }
+      state.testsDone[id] = true; addLog(`N04 Cross-load Test ${id}`);
+      if (state.testsDone.A && state.testsDone.B && state.testsDone.C && !state.repaired)
+        state.feedback = { type:"info", text:I18N[state.lang].nodes[3].repairRequiredMsg };
       render();
     }
-
     function performRepair() {
-      state.repaired = true;
-      state.activeFlow = 168;
-      state.completed[3] = true;
-      state.feedback = { type: "ok", text: I18N[state.lang].nodes[3].repairedMsg };
-      addLog("N04 Repair completed -> Q=168 L/min");
-      render();
+      state.repaired = true; state.activeFlow = 168; state.completed[3] = true;
+      state.feedback = { type:"ok", text:I18N[state.lang].nodes[3].repairedMsg };
+      addLog("N04 Repair completed -> Q=168 L/min"); render();
     }
-
     function verifyN05() {
       const t = I18N[state.lang].nodes[4];
       const name = document.getElementById("n05-name").value.trim();
       const flow = Number(document.getElementById("n05-flow").value);
       const rpmOk = document.getElementById("n05-rpm").checked;
-      state.studentName = name;
-      state.verifyFlow = flow;
-      state.verifyRpmOk = rpmOk;
-      state.activeFlow = flow;
+      state.studentName = name; state.verifyFlow = flow; state.verifyRpmOk = rpmOk; state.activeFlow = flow;
       const p = calcPower(PARAMETERS.testPressureBar, flow);
-
-      if (!name) {
-        state.completed[4] = false;
-        state.finished = false;
-        state.feedback = { type: "err", text: t.errName };
-        render();
-        return;
-      }
-
+      if (!name) { state.completed[4] = false; state.finished = false; state.feedback = { type:"err", text:t.errName }; render(); return; }
       if (flow <= 170 && p <= 100 && rpmOk) {
-        state.completed[4] = true;
-        state.finished = true;
-        state.feedback = { type: "ok", text: t.certTitle };
+        state.completed[4] = true; state.finished = true; state.feedback = { type:"ok", text:t.certTitle };
         addLog(`N05 ZERO-DEFECT (${name}: ${flow} L/min, ${p.toFixed(1)} kW)`);
       } else {
-        state.completed[4] = false;
-        state.finished = false;
-        state.feedback = { type: "err", text: t.errMsg };
+        state.completed[4] = false; state.finished = false; state.feedback = { type:"err", text:t.errMsg };
         addLog(`N05 RETRY (${name}: ${flow} L/min, ${p.toFixed(1)} kW)`);
       }
       render();
+    }
+
+    function buildN01Panel(node) {
+      const markerX = Math.max(85, Math.min(540, 85 + ((state.oilTemp + 20) / 110) * 455));
+      const viscContent = `
+        <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;color:#e2e8f0;">${node.viscTitle}</div>
+        <svg viewBox="0 0 580 185" width="100%" role="img" aria-label="${node.viscTitle}">
+          <!-- Axes -->
+          <rect x="70" y="18" width="480" height="128" fill="#111827" stroke="#475569" stroke-width="1.2" />
+          <!-- v_opt band (16-36 mm2/s) -->
+          <rect x="70" y="76" width="480" height="32" fill="rgba(34,197,94,0.18)" stroke="rgba(34,197,94,0.45)" stroke-dasharray="4 3" />
+          <text x="542" y="96" text-anchor="end" fill="#86efac" font-size="10.5" font-weight="700">ν_opt: 16–36 mm²/s</text>
+          <!-- Cold cavitation zone -->
+          <rect x="70" y="18" width="480" height="24" fill="rgba(239,68,68,0.16)" />
+          <text x="542" y="34" text-anchor="end" fill="#fca5a5" font-size="10" font-weight="700">~1000+ mm²/s (cavitation)</text>
+          <!-- VG 32 line -->
+          <line x1="112" y1="22" x2="490" y2="128" stroke="#38bdf8" stroke-width="2.4" />
+          <text x="195" y="46" fill="#7dd3fc" font-size="10.5" font-weight="700">VG 32 (−13 °C!)</text>
+          <!-- VG 46 line -->
+          <line x1="145" y1="22" x2="530" y2="118" stroke="#f97316" stroke-width="2.4" />
+          <text x="415" y="84" fill="#fdba74" font-size="10.5" font-weight="700">VG 46</text>
+          <!-- EN 590 diesel reference -->
+          <circle cx="333" cy="138" r="4" fill="#fde047" />
+          <text x="342" y="140" fill="#fde047" font-size="9.5">EN 590 (6 mm²/s @ 40 °C)</text>
+          <!-- Active temp line -->
+          <line x1="${markerX}" y1="18" x2="${markerX}" y2="146" stroke="${state.oilTemp >= 50 && state.oilTemp <= 60 ? '#22c55e' : '#eab308'}" stroke-width="2" stroke-dasharray="3 2" />
+          <text x="${markerX}" y="13" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">${state.oilTemp} °C</text>
+          <!-- Y labels (log scale indication) -->
+          <text x="64" y="32" text-anchor="end" fill="#94a3b8" font-size="9.5">1000</text>
+          <text x="64" y="64" text-anchor="end" fill="#94a3b8" font-size="9.5">100</text>
+          <text x="64" y="96" text-anchor="end" fill="#86efac" font-size="9.5">20–36</text>
+          <text x="64" y="136" text-anchor="end" fill="#94a3b8" font-size="9.5">5–6</text>
+          <text x="16" y="85" text-anchor="middle" fill="#94a3b8" font-size="9.5" transform="rotate(-90 16 85)">mm²/s (log)</text>
+          <!-- X labels -->
+          <text x="85" y="162" text-anchor="middle" fill="#94a3b8" font-size="9.5">−20 °C</text>
+          <text x="209" y="162" text-anchor="middle" fill="#94a3b8" font-size="9.5">10 °C</text>
+          <text x="333" y="162" text-anchor="middle" fill="#94a3b8" font-size="9.5">40 °C</text>
+          <text x="416" y="162" text-anchor="middle" fill="#86efac" font-size="9.5" font-weight="700">60 °C</text>
+          <text x="540" y="162" text-anchor="middle" fill="#94a3b8" font-size="9.5">90 °C</text>
+          <text x="310" y="178" text-anchor="middle" fill="#94a3b8" font-size="10">Temperature (°C)</text>
+        </svg>
+        <div class="diagram-caption">${node.viscCaption}</div>
+      `;
+
+      const isoContent = `
+        <div class="iso-grid">
+          <div class="iso-card"><strong>${node.isoStatTitle}</strong>${node.isoStatBody}</div>
+          <div class="iso-card"><strong>${node.isoWearTitle}</strong>${node.isoWearBody}</div>
+          <div class="iso-card"><strong>${node.isoStdTitle}</strong>${node.isoStdBody}</div>
+          <div class="iso-card"><strong>${node.isoFieldTitle}</strong>${node.isoFieldBody}</div>
+        </div>
+        <div class="iso-ref">${node.isoPrevent}</div>
+      `;
+
+      return `
+        <div class="diagram-box">
+          <div class="diagram-tabs" role="tablist">
+            <button type="button" class="tab-btn ${state.n01Tab==='visc'?'active':''}" onclick="setN01Tab('visc')">${node.tabVisc}</button>
+            <button type="button" class="tab-btn ${state.n01Tab==='iso'?'active':''}" onclick="setN01Tab('iso')">${node.tabIso4406}</button>
+          </div>
+          ${state.n01Tab === 'visc' ? viscContent : isoContent}
+        </div>
+      `;
     }
 
     function buildBlockSvg(node, allTests, repaired) {
@@ -940,14 +720,14 @@
           <rect x="200" y="30" width="290" height="106" rx="10" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4" />
           <text x="345" y="152" text-anchor="middle" fill="#94a3b8" font-size="10">${node.svgOrificeSub}</text>
 
+          <!-- Corrected ISO 1219 orifice (Akaa coat of arms rotated 90°) -->
           <g style="cursor:pointer;" onclick="showOrificeInfo()">
-            <rect x="212" y="46" width="122" height="72" rx="9" fill="${orificeFill}" stroke="${orificeStroke}" stroke-width="2.2" />
-            <path d="M250 64 Q266 74 250 84" fill="none" stroke="${orificeStroke}" stroke-width="2.2" />
-            <path d="M296 64 Q280 74 296 84" fill="none" stroke="${orificeStroke}" stroke-width="2.2" />
-            <line x1="212" y1="74" x2="258" y2="74" stroke="${orificeStroke}" stroke-width="1.5" stroke-dasharray="2 2" />
-            <line x1="288" y1="74" x2="334" y2="74" stroke="${orificeStroke}" stroke-width="1.5" stroke-dasharray="2 2" />
-            ${isFault ? '<line x1="265" y1="62" x2="281" y2="86" stroke="#ef4444" stroke-width="2.6" /><line x1="281" y1="62" x2="265" y2="86" stroke="#ef4444" stroke-width="2.6" />' : ''}
-            <text x="273" y="102" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">${node.svgOrifice}</text>
+            <rect x="212" y="42" width="122" height="78" rx="9" fill="${orificeFill}" stroke="${orificeStroke}" stroke-width="2.2" />
+            <line x1="212" y1="74" x2="334" y2="74" stroke="${orificeStroke}" stroke-width="2" />
+            <path d="M 250 56 Q 273 72 296 56" fill="none" stroke="${orificeStroke}" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M 250 92 Q 273 76 296 92" fill="none" stroke="${orificeStroke}" stroke-width="2.6" stroke-linecap="round" />
+            ${isFault ? '<line x1="265" y1="66" x2="281" y2="82" stroke="#ef4444" stroke-width="2.6" /><line x1="281" y1="66" x2="265" y2="82" stroke="#ef4444" stroke-width="2.6" />' : ''}
+            <text x="273" y="108" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">${node.svgOrifice}</text>
           </g>
 
           <line x1="334" y1="81" x2="364" y2="81" stroke="${lineStroke}" stroke-width="2.2" marker-end="url(#arr-blk)" />
@@ -956,9 +736,9 @@
           <text x="422" y="93" text-anchor="middle" fill="#cbd5e1" font-size="10">${node.svgPistonSub}</text>
 
           <line x1="478" y1="81" x2="520" y2="81" stroke="${lineStroke}" stroke-width="2.2" marker-end="url(#arr-blk)" />
-          <rect x="522" y="52" width="108" height="58" rx="8" fill="#1e293b" stroke="${repaired ? "#22c55e" : "#64748b"}" stroke-width="1.6" />
+          <rect x="522" y="52" width="108" height="58" rx="8" fill="#1e293b" stroke="${repaired ? '#22c55e' : '#64748b'}" stroke-width="1.6" />
           <text x="576" y="77" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgSwash}</text>
-          <text x="576" y="96" text-anchor="middle" fill="${repaired ? "#86efac" : "#fca5a5"}" font-size="10.5" font-weight="700">${repaired ? "168 L/min" : "200 L/min"}</text>
+          <text x="576" y="96" text-anchor="middle" fill="${repaired ? '#86efac' : '#fca5a5'}" font-size="10.5" font-weight="700">${repaired ? '168 L/min' : '200 L/min'}</text>
         </svg>
       `;
     }
@@ -972,83 +752,68 @@
       return `
         <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;color:#e2e8f0;">${node.isoTitle}</div>
         <svg viewBox="0 0 860 300" width="100%" role="img" aria-label="${node.isoTitle}">
-          <!-- Diesel engine -->
           <rect x="20" y="118" width="90" height="64" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
           <text x="65" y="146" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">${node.isoEngine}</text>
           <text x="65" y="164" text-anchor="middle" fill="#94a3b8" font-size="11">100 kW</text>
 
-          <!-- Mechanical shaft -->
           <line x1="110" y1="146" x2="210" y2="146" stroke="#cbd5e1" stroke-width="2" />
           <line x1="110" y1="154" x2="210" y2="154" stroke="#cbd5e1" stroke-width="2" />
           <line x1="175" y1="80" x2="175" y2="220" stroke="#cbd5e1" stroke-width="2" />
 
-          <!-- Pump 1 -->
           <circle cx="220" cy="80" r="28" fill="#1e293b" stroke="#f97316" stroke-width="2.4" />
           <polygon points="220,52 212,68 228,68" fill="#f97316" />
           <line x1="190" y1="108" x2="252" y2="50" stroke="#f8fafc" stroke-width="2" />
           <polygon points="254,48 245,50 251,57" fill="#f8fafc" />
           <text x="220" y="38" text-anchor="middle" fill="#fdba74" font-size="11.5" font-weight="700">${node.isoP1}</text>
 
-          <!-- Pump 2 -->
           <circle cx="220" cy="220" r="28" fill="#1e293b" stroke="#f97316" stroke-width="2.4" />
           <polygon points="220,192 212,208 228,208" fill="#f97316" />
           <line x1="190" y1="248" x2="252" y2="190" stroke="#f8fafc" stroke-width="2" />
           <polygon points="254,188 245,190 251,197" fill="#f8fafc" />
           <text x="220" y="266" text-anchor="middle" fill="#fdba74" font-size="11.5" font-weight="700">${node.isoP2}</text>
 
-          <!-- Main discharge lines -->
           <line x1="248" y1="80" x2="365" y2="80" stroke="#f97316" stroke-width="3" />
           <line x1="248" y1="220" x2="365" y2="220" stroke="#f97316" stroke-width="3" />
           <text x="306" y="70" text-anchor="middle" fill="#fdba74" font-size="11">p1 = 300 bar</text>
           <text x="306" y="240" text-anchor="middle" fill="#fdba74" font-size="11">p2 = 300 bar</text>
 
-          <!-- Cross-sensing pilot lines -->
           <line x1="330" y1="80" x2="330" y2="150" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" />
           <line x1="330" y1="220" x2="330" y2="150" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" />
           <circle cx="330" cy="150" r="5" fill="#38bdf8" />
           <line x1="330" y1="150" x2="478" y2="150" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 3" />
 
-          <!-- Test Port M (Node 03) -->
           <circle cx="395" cy="150" r="6" fill="#38bdf8" />
           <line x1="395" y1="144" x2="395" y2="108" stroke="#38bdf8" stroke-width="1.8" />
           <rect x="338" y="74" width="114" height="32" rx="6" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.2" />
           <text x="395" y="90" text-anchor="middle" fill="#bae6fd" font-size="10.2" font-weight="700">${node.isoPortM}</text>
           <text x="395" y="102" text-anchor="middle" fill="#7dd3fc" font-size="9.5">300 bar</text>
 
-          <!-- Regulator dashed envelope -->
           <rect x="445" y="54" width="380" height="196" rx="12" fill="rgba(30,41,59,0.45)" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 5" />
           <text x="635" y="44" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">${node.isoRegTitle}</text>
 
-          <!-- Interactive ISO Fixed Damping Orifice -->
+          <!-- Corrected ISO 1219 orifice (Akaa coat of arms rotated 90°) -->
           <g style="cursor:pointer;" onclick="showOrificeInfo()">
             <rect x="478" y="114" width="96" height="72" rx="8" fill="${repaired ? 'rgba(34,197,94,0.14)' : (isFault ? 'rgba(239,68,68,0.20)' : 'rgba(249,115,22,0.14)')}" stroke="${sigColor}" stroke-width="2.2" />
-            <path d="M500 134 Q518 150 500 166" fill="none" stroke="${sigColor}" stroke-width="2.6" />
-            <path d="M552 134 Q534 150 552 166" fill="none" stroke="${sigColor}" stroke-width="2.6" />
-            <line x1="478" y1="150" x2="510" y2="150" stroke="${sigColor}" stroke-width="2" />
-            <line x1="542" y1="150" x2="574" y2="150" stroke="${sigColor}" stroke-width="2" />
-            ${isFault ? '<line x1="518" y1="138" x2="534" y2="162" stroke="#ef4444" stroke-width="3" /><line x1="534" y1="138" x2="518" y2="162" stroke="#ef4444" stroke-width="3" />' : ''}
+            <line x1="478" y1="150" x2="574" y2="150" stroke="${sigColor}" stroke-width="2" />
+            <path d="M 502 128 Q 526 146 550 128" fill="none" stroke="${sigColor}" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M 502 172 Q 526 154 550 172" fill="none" stroke="${sigColor}" stroke-width="2.6" stroke-linecap="round" />
+            ${isFault ? '<line x1="518" y1="142" x2="534" y2="158" stroke="#ef4444" stroke-width="3" /><line x1="534" y1="142" x2="518" y2="158" stroke="#ef4444" stroke-width="3" />' : ''}
             <text x="526" y="202" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgOrifice}</text>
             <text x="526" y="216" text-anchor="middle" fill="#94a3b8" font-size="9.5">${node.isoOrificeSub}</text>
           </g>
 
-          <!-- Line orifice -> servo piston -->
           <line x1="574" y1="150" x2="626" y2="150" stroke="${postOrificeColor}" stroke-width="2.4" stroke-dasharray="${isFault ? '4 4' : 'none'}" />
-
-          <!-- Servo piston + spring -->
           <rect x="626" y="126" width="90" height="48" rx="4" fill="#1e293b" stroke="${postOrificeColor}" stroke-width="2" />
           <line x1="654" y1="126" x2="654" y2="174" stroke="#f8fafc" stroke-width="3" />
           <polyline points="670,150 676,140 682,160 688,140 694,160 700,140 706,150" fill="none" stroke="#fde047" stroke-width="2" />
           <line x1="716" y1="150" x2="735" y2="150" stroke="${outColor}" stroke-width="2.5" />
           <text x="671" y="114" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700">${node.isoServo}</text>
 
-          <!-- Swashplate angle output -->
           <rect x="735" y="124" width="76" height="52" rx="6" fill="#0f172a" stroke="${outColor}" stroke-width="2" />
           <text x="773" y="146" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">α</text>
           <text x="773" y="164" text-anchor="middle" fill="${outColor}" font-size="10.5" font-weight="700">${repaired ? 'OK' : (isFault ? 'MAX' : 'CHK')}</text>
 
           <text x="670" y="232" text-anchor="middle" fill="${outColor}" font-size="12.5" font-weight="700">${repaired ? node.isoOutOk : node.isoOutFault}</text>
-
-          <!-- Tank return -->
           <line x1="654" y1="174" x2="654" y2="198" stroke="#94a3b8" stroke-width="1.5" />
           <path d="M642 198 L642 208 L666 208 L666 198" fill="none" stroke="#94a3b8" stroke-width="1.5" />
           <text x="654" y="222" text-anchor="middle" fill="#94a3b8" font-size="9.5">${node.isoTank}</text>
@@ -1061,12 +826,11 @@
       const diagramContent = state.diagramTab === "iso"
         ? buildIsoSvg(node, allTests, repaired)
         : buildBlockSvg(node, allTests, repaired);
-
       return `
         <div class="diagram-box">
           <div class="diagram-tabs" role="tablist">
-            <button type="button" role="tab" aria-selected="${state.diagramTab === 'block'}" class="tab-btn ${state.diagramTab === 'block' ? 'active' : ''}" onclick="setDiagramTab('block')">${node.tabBlock}</button>
-            <button type="button" role="tab" aria-selected="${state.diagramTab === 'iso'}" class="tab-btn ${state.diagramTab === 'iso' ? 'active' : ''}" onclick="setDiagramTab('iso')">${node.tabIso}</button>
+            <button type="button" class="tab-btn ${state.diagramTab === 'block' ? 'active' : ''}" onclick="setDiagramTab('block')">${node.tabBlock}</button>
+            <button type="button" class="tab-btn ${state.diagramTab === 'iso' ? 'active' : ''}" onclick="setDiagramTab('iso')">${node.tabIso}</button>
           </div>
           ${diagramContent}
           <div class="diagram-caption">${caption}</div>
@@ -1094,24 +858,19 @@
       const qEl = document.getElementById("val-qcurrent");
       const pEl = document.getElementById("val-pcurrent");
       qEl.textContent = `${state.activeFlow} L/min`;
-      if (diff > 0) {
-        pEl.textContent = `${pNow.toFixed(1)} kW (+${diff.toFixed(1)} kW ${dict.overloadText})`;
-        pEl.className = "metric-val bad";
-      } else {
-        pEl.textContent = `${pNow.toFixed(1)} kW (${dict.withinLimitText})`;
-        pEl.className = "metric-val good";
-      }
+      pEl.textContent = diff > 0
+        ? `${pNow.toFixed(1)} kW (+${diff.toFixed(1)} kW ${dict.overloadText})`
+        : `${pNow.toFixed(1)} kW (${dict.withinLimitText})`;
+      pEl.className = diff > 0 ? "metric-val bad" : "metric-val good";
 
-      const stepper = document.getElementById("stepper");
-      stepper.innerHTML = dict.nodes.map((n, idx) => {
+      document.getElementById("stepper").innerHTML = dict.nodes.map((n, idx) => {
         const cls = ["step-pill"];
         if (idx === state.currentIdx) cls.push("active");
         if (state.completed[idx]) cls.push("done");
         return `<div class="${cls.join(" ")}"><strong>${n.id}</strong>${n.short}</div>`;
       }).join("");
 
-      const logList = document.getElementById("log-list");
-      logList.innerHTML = state.logs.length
+      document.getElementById("log-list").innerHTML = state.logs.length
         ? state.logs.map((l) => `<div style="margin-bottom:4px;">${escapeHtml(l)}</div>`).join("")
         : dict.logEmpty;
 
@@ -1120,10 +879,11 @@
 
       if (state.currentIdx === 0) {
         bodyHtml = `
+          ${buildN01Panel(node)}
           <div class="control-group">
             <label for="n01-temp">${node.tempLabel} <span id="n01-temp-val">${state.oilTemp}</span> °C</label>
-            <input type="range" id="n01-temp" min="20" max="80" value="${state.oilTemp}"
-              oninput="document.getElementById('n01-temp-val').textContent=this.value" />
+            <input type="range" id="n01-temp" min="-20" max="90" value="${state.oilTemp}"
+              oninput="state.oilTemp=Number(this.value);document.getElementById('n01-temp-val').textContent=this.value;render();" />
             <label class="checkbox-row">
               <input type="checkbox" id="n01-level" ${state.oilLevelOk ? "checked" : ""} />
               <span>${node.levelLabel}</span>
@@ -1138,8 +898,8 @@
         bodyHtml = `
           <div class="control-group">
             <div class="btn-row" style="margin-top:0;">
-              <button type="button" class="btn ${state.n02Choice === "ok" ? "success" : ""}" onclick="chooseN02(true)">${node.optOk}</button>
-              <button type="button" class="btn ${state.n02Choice === "fault" ? "primary" : ""}" onclick="chooseN02(false)">${node.optFault}</button>
+              <button type="button" class="btn ${state.n02Choice === 'ok' ? 'success' : ''}" onclick="chooseN02(true)">${node.optOk}</button>
+              <button type="button" class="btn ${state.n02Choice === 'fault' ? 'primary' : ''}" onclick="chooseN02(false)">${node.optFault}</button>
             </div>
           </div>
           <div class="btn-row">
@@ -1171,14 +931,9 @@
             ${node.tests.map((test) => {
               const done = state.testsDone[test.id];
               return `
-                <div class="test-item ${done ? "done" : ""}">
-                  <div>
-                    <strong>${test.label}</strong>
-                    <div style="font-size:0.85rem;color:var(--muted);">${done ? test.result : "—"}</div>
-                  </div>
-                  <button type="button" class="btn ${done ? "success" : "primary"}" onclick="runCrossTest('${test.id}')">
-                    ${done ? node.doneBtn : node.runBtn}
-                  </button>
+                <div class="test-item ${done ? 'done' : ''}">
+                  <div><strong>${test.label}</strong><div style="font-size:0.85rem;color:var(--muted);">${done ? test.result : '—'}</div></div>
+                  <button type="button" class="btn ${done ? 'success' : 'primary'}" onclick="runCrossTest('${test.id}')">${done ? node.doneBtn : node.runBtn}</button>
                 </div>
               `;
             }).join("")}
@@ -1189,8 +944,8 @@
           </div>
         `;
       } else if (state.currentIdx === 4) {
-        if (state.finished) {
-          bodyHtml = `
+        bodyHtml = state.finished
+          ? `
             <div class="certificate">
               <h2 style="margin-top:0;color:#86efac;">${node.certTitle}</h2>
               <div class="cert-student">${node.certStudentLabel} ${escapeHtml(state.studentName)}</div>
@@ -1200,9 +955,8 @@
                 <button type="button" class="btn success" onclick="window.print()">${dict.btnPrint}</button>
               </div>
             </div>
-          `;
-        } else {
-          bodyHtml = `
+          `
+          : `
             <div class="control-group">
               <label for="n05-name">${node.studentNameLabel}</label>
               <input type="text" id="n05-name" placeholder="${node.studentPlaceholder}" value="${escapeHtml(state.studentName)}" />
@@ -1217,7 +971,6 @@
               <button type="button" class="btn primary" onclick="verifyN05()">${dict.btnVerify}</button>
             </div>
           `;
-        }
       }
 
       const feedbackHtml = state.feedback
@@ -1226,9 +979,7 @@
 
       document.getElementById("node-container").innerHTML = `
         <div class="card">
-          <div class="meta-row">
-            <span class="badge interface">${dict.interfaceLabel} ${node.interface}</span>
-          </div>
+          <div class="meta-row"><span class="badge interface">${dict.interfaceLabel} ${node.interface}</span></div>
           <h2>${node.title}</h2>
           <p style="margin-top:4px;color:var(--muted);">${node.desc}</p>
           <div class="poka-box"><strong>${dict.pokaLabel}</strong> ${node.poka}</div>
