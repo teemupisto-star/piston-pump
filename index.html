@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaivinkoneen kaksoispumpun toimintaketjusimulaattori | Dual-Pump Simulator</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --warn: #eab308;
+      --warn-bg: rgba(234, 179, 8, 0.14);
+      --err: #ef4444;
+      --err-bg: rgba(239, 68, 68, 0.14);
+      --border: #475569;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .step-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      transition: 0.2s;
+    }
+
+    .step-pill strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+      color: var(--text);
+    }
+
+    .step-pill.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.25);
+    }
+
+    .step-pill.done {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: var(--text);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .badge.interface {
+      border-color: var(--accent);
+      color: #fdba74;
+    }
+
+    .poka-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    .poka-box strong {
+      color: #fde047;
+    }
+
+    .control-group {
+      margin: 14px 0;
+      padding: 14px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="range"] {
+      width: 100%;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn:hover:not(:disabled) { filter: brightness(1.1); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn.success {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #052e16;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+    }
+    .status-msg.ok { background: var(--ok-bg); border-color: var(--ok); color: #bbf7d0; }
+    .status-msg.err { background: var(--err-bg); border-color: var(--err); color: #fecaca; }
+    .status-msg.info { background: rgba(56, 189, 248, 0.12); border-color: #38bdf8; color: #bae6fd; }
+
+    .test-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: rgba(15, 23, 42, 0.35);
+    }
+    .test-item.done {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.92rem;
+    }
+    .metric:last-child { border-bottom: 0; }
+    .metric-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .metric-val.bad { color: #fca5a5; }
+    .metric-val.good { color: #86efac; }
+
+    .formula {
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--bg);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      text-align: center;
+      color: #fde68a;
+      border: 1px solid var(--border);
+    }
+
+    .certificate {
+      border: 2px solid var(--ok);
+      background: var(--ok-bg);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .cert-student {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 10px 0 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    footer {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    @media (max-width: 780px) {
+      .grid-main { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      body { background: #fff; color: #000; }
+      .lang-switch, .btn-row, .stepper { display: none !important; }
+      .card { border-color: #999; background: #fff; color: #000; }
+      .cert-student { background: #f1f5f9; border-color: #16a34a; color: #000; }
+      .certificate h2 { color: #15803d !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1 id="app-title"></h1>
+        <p class="subtitle" id="app-subtitle"></p>
+      </div>
+      <div class="lang-switch" aria-label="Language switch">
+        <button type="button" class="lang-btn active" id="btn-fi" onclick="setLanguage('fi')">FI</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+      </div>
+    </header>
+
+    <div class="stepper" id="stepper"></div>
+
+    <div class="grid-main">
+      <div id="node-container"></div>
+
+      <div>
+        <div class="card">
+          <h2 id="telemetry-title"></h2>
+          <div class="metric">
+            <span id="lbl-pmax"></span>
+            <span class="metric-val">100.0 kW</span>
+          </div>
+          <div class="metric">
+            <span id="lbl-eta"></span>
+            <span class="metric-val">0.85</span>
+          </div>
+          <div class="metric">
+            <span id="lbl-pressure"></span>
+            <span class="metric-val" id="val-pressure">300 bar</span>
+          </div>
+          <div class="metric">
+            <span id="lbl-qallowed"></span>
+            <span class="metric-val">170 L/min (85 + 85)</span>
+          </div>
+          <div class="metric">
+            <span id="lbl-qcurrent"></span>
+            <span class="metric-val" id="val-qcurrent">200 L/min</span>
+          </div>
+          <div class="metric">
+            <span id="lbl-pcurrent"></span>
+            <span class="metric-val bad" id="val-pcurrent">117.6 kW (+17.6 kW)</span>
+          </div>
+          <div class="formula">P_hyd = (p × Q_total) / (600 × η_t)</div>
+        </div>
+
+        <div class="card">
+          <h2 id="log-title"></h2>
+          <div id="log-list" style="font-size: 0.86rem; color: var(--muted);"></div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-reset" onclick="resetSimulator()"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer id="copyright-footer"></footer>
+  </div>
+
+  <script>
+    const PARAMETERS = {
+      maxEnginePowerKw: 100,
+      totalEfficiency: 0.85,
+      testPressureBar: 300,
+      lightLoadPressureBar: 150,
+      oilTempMinC: 50,
+      oilTempMaxC: 60,
+      allowedTotalFlowLpm: 170,
+      faultTotalFlowLpm: 200
+    };
+
+    const I18N = {
+      fi: {
+        title: "Kaivinkoneen kaksoispumppu: ristiinsäädön toimintaketjusimulaattori",
+        subtitle: "Poka-Yoke-portitettu vianhaku ja tehotaseen varmistus (nollavirhemalli)",
+        telemetryTitle: "Tehotase ja mittaustiedot",
+        lblPmax: "Moottorin maksimiteho (P_max)",
+        lblEta: "Kokonaishyötysuhde (η_t)",
+        lblPressure: "Testipaine (p1 = p2)",
+        lblQallowed: "Sallittu tuotto (Q_sallittu)",
+        lblQcurrent: "Aktiivinen kokonaistuotto (Q_kok)",
+        lblPcurrent: "Laskettu tehontarve (P_hyd)",
+        logTitle: "Tarkastusloki",
+        logEmpty: "Ei vielä suoritettuja mittauksia.",
+        btnReset: "Aloita alusta",
+        btnNext: "Seuraava solmu →",
+        btnVerify: "Varmista mittaus",
+        btnRepair: "Puhdista vaimennuskuristin / huolla säätökara",
+        btnPrint: "Tulosta todistus",
+        pokaLabel: "Poka-Yoke-portti:",
+        interfaceLabel: "Rajapinta:",
+        overloadText: "ylikuorma",
+        withinLimitText: "OK (alle rajan)",
+        nodes: [
+          {
+            id: "N01",
+            short: "01 Lämpötila",
+            title: "Solmu 01: Alkukunto ja lämpötila",
+            interface: "Öljysäiliö / ympäristö",
+            desc: "Varmista hydrauliöljyn lämpötila (50–60 °C) ja öljytaso ennen paine- tai virtausmittauksia.",
+            poka: "Estä mittaus kylmällä öljyllä (< 50 °C), koska viskositeetti vääristää kuristimen toimintaa.",
+            tempLabel: "Hydrauliöljyn lämpötila (°C):",
+            levelLabel: "Öljytaso on tarkistettu ja oikealla alueella",
+            errTemp: "Lämpötila ei ole alueella 50–60 °C. Lämmitä tai jäähdytä öljy ennen jatkamista.",
+            errLevel: "Kuittaa öljytason tarkistus (Poka-Yoke-vaatimus).",
+            okMsg: "Mittausolosuhteet kunnossa (50–60 °C, öljytaso OK). Portti avattu."
+          },
+          {
+            id: "N02",
+            short: "02 Tehonlähde",
+            title: "Solmu 02: Tehonlähde",
+            interface: "Vauhtipyörä / kytkin",
+            desc: "Testaa moottorin kierrosluku (n) kuormattomana ja kevyellä kuormalla (150 bar yhdessä piirissä).",
+            poka: "Älä ruuvaa tehonsäätöjousta ennen kuin moottorin peruskunto on todistettu.",
+            optOk: "Kierrokset pysyvät vakaina 150 bar kuormalla (sakkaa vain yhteiskuormalla)",
+            optFault: "Moottori hyytyy ja savuttaa jo kevyellä 150 bar kuormalla",
+            okMsg: "Moottori ja akselikytkentä kunnossa. Vika on ylikuormituksessa, ei polttoaineensaannissa.",
+            errMsg: "Ohjaa vianhaku dieselmoottorin polttoainejärjestelmään, suodattimiin ja ahtimeen."
+          },
+          {
+            id: "N03",
+            short: "03 Signaalitaso",
+            title: "Solmu 03: Signaalitaso (ristiinsäätö)",
+            interface: "Mittausnippa säätimen lohkossa",
+            desc: "Vertaa pääpaineita (p1, p2 = 300 bar) säätimen mittausnippaan saapuvaan ristiinsäätöpaineeseen.",
+            poka: "Estä säätimen purkaminen ennen signaalilinjapaineen mittausta.",
+            mainLabel: "Pääpaine p1 = p2 (bar)",
+            sigLabel: "Säätimelle saapuva ristiinsäätöpaine (bar)",
+            delayLabel: "Ei havaittavaa viivettä paineen nousussa",
+            errMsg: "Paine-ero yli 10 bar tai viive: vika on ohjauslinjan tukoksessa, vuodossa tai suodattimessa.",
+            okMsg: "Signaalilinja OK (300 bar saapuu säätimelle viiveettä). Vika on rajattu säätölohkon muunnokseen."
+          },
+          {
+            id: "N04",
+            short: "04 Muunnos",
+            title: "Solmu 04: Muunnos (kara ja vinolevy)",
+            interface: "Säätökara / servomäntä / vinolevy",
+            desc: "Suorita kaikki kolme ristiinkuormitustestiä ennen komponenttien vaihtoa tai huoltoa.",
+            poka: "Estä koko pumpun vaihto: kuormita P1 ja P2 erikseen ja ristiin vian paikantamiseksi.",
+            tests: [
+              { id: "A", label: "Testi A: Vain P1 = 300 bar", result: "Q2 pienenee hitaasti ja takertelee." },
+              { id: "B", label: "Testi B: Vain P2 = 300 bar", result: "Q1 pienenee normaalisti." },
+              { id: "C", label: "Testi C: P1 + P2 = 300 bar", result: "Q_kok jää 200 L/min (117,6 kW -> +17,6 kW ylikuorma)!" }
+            ],
+            runBtn: "Aja testi",
+            doneBtn: "Tehty",
+            repairRequiredMsg: "Kaikki kolme testiä tehty! Juurisyy: pumpun 2 ristiinsäätömäntä tai vaimennuskuristin takertelee.",
+            repairedMsg: "Vaimennuskuristin puhdistettu ja kara huollettu. Tuotto palautui tasolle 168 L/min (98,8 kW)."
+          },
+          {
+            id: "N05",
+            short: "05 Varmistus",
+            title: "Solmu 05: Varmistus ja luovutus",
+            interface: "Päälinja / käyttöakseli",
+            desc: "Varmista yhteiskuormituksella (p1 = p2 = 300 bar), että sekä virtaus että kierrosluku pysyvät sallituissa rajoissa, ja kirjaa suorittajan nimi todistukseen.",
+            poka: "Kuittaus vaatii opiskelijan nimen, virtauslukeman (≤ 170 L/min) ja vakaan kierrosluvun samassa mittauksessa.",
+            studentNameLabel: "Opiskelijan nimi (todistukseen):",
+            studentPlaceholder: "Etunimi Sukunimi",
+            errName: "Kirjoita opiskelijan nimi ennen todistuksen vahvistamista (Poka-Yoke-vaatimus).",
+            flowLabel: "Mitattu kokonaistuotto Q_kok (L/min):",
+            rpmCheckLabel: "Moottorin kierrosluku pysyy vakaana ilman sakkaamista",
+            errMsg: "Arvot eivät täytä nollavirhevaatimusta. Palaa solmuun 04 ja tarkista säädin.",
+            certTitle: "Nollavirhetodistus – Korjaus vahvistettu",
+            certStudentLabel: "Suorittaja:",
+            certBody: "Kaivinkoneen kaksoispumpun ristiinsäädön toimintaketju (solmut 01–05) suoritettu hyväksytysti. Tehotase pysyy alle 100 kW rajan (168 L/min / 98,8 kW)."
+          }
+        ],
+        copyright: "© 2026 Tekijänoikeuslauseke: Tämä materiaali ja simulaattori on tarkoitettu vapaaseen ja sallittuun opetuskäyttöön (ei kaupalliseen uudelleenmyyntiin)."
+      },
+      en: {
+        title: "Excavator Dual-Pump Cross-Sensing Action-Chain Simulator",
+        subtitle: "Poka-Yoke gated troubleshooting and power-balance verification (zero-defect model)",
+        telemetryTitle: "Power Balance & Telemetry",
+        lblPmax: "Max Engine Power (P_max)",
+        lblEta: "Total Efficiency (η_t)",
+        lblPressure: "Test Pressure (p1 = p2)",
+        lblQallowed: "Allowed Flow (Q_allowed)",
+        lblQcurrent: "Active Total Flow (Q_total)",
+        lblPcurrent: "Calculated Power (P_hyd)",
+        logTitle: "Inspection Log",
+        logEmpty: "No measurements recorded yet.",
+        btnReset: "Reset Simulator",
+        btnNext: "Next Node →",
+        btnVerify: "Verify Measurement",
+        btnRepair: "Clean damping orifice / service spool",
+        btnPrint: "Print Certificate",
+        pokaLabel: "Poka-Yoke Gate:",
+        interfaceLabel: "Interface:",
+        overloadText: "overload",
+        withinLimitText: "OK (within limit)",
+        nodes: [
+          {
+            id: "N01",
+            short: "01 Temp",
+            title: "Node 01: Baseline & Temperature",
+            interface: "Oil tank / environment",
+            desc: "Verify hydraulic oil temperature (50–60 °C) and oil level before taking pressure or flow readings.",
+            poka: "Block measurement with cold oil (< 50 °C) because viscosity distorts orifice behavior.",
+            tempLabel: "Hydraulic oil temperature (°C):",
+            levelLabel: "Oil level checked and within specification",
+            errTemp: "Temperature is outside 50–60 °C. Warm up or cool down the oil before proceeding.",
+            errLevel: "Confirm the oil level check (Poka-Yoke requirement).",
+            okMsg: "Measurement conditions verified (50–60 °C, oil level OK). Gate unlocked."
+          },
+          {
+            id: "N02",
+            short: "02 Engine",
+            title: "Node 02: Power Source",
+            interface: "Flywheel / coupling",
+            desc: "Check engine speed (n) at no load and under light load (150 bar in a single circuit).",
+            poka: "Do not adjust the power control spring before verifying basic engine health.",
+            optOk: "RPM stays stable at 150 bar load (stalls only under combined heavy load)",
+            optFault: "Engine bogs down and smokes even at light 150 bar load",
+            okMsg: "Engine and coupling healthy. The fault is mechanical overload, not fuel starvation.",
+            errMsg: "Divert troubleshooting to diesel fuel supply, filters, and turbocharger."
+          },
+          {
+            id: "N03",
+            short: "03 Signal",
+            title: "Node 03: Signal Level (Cross-Sensing)",
+            interface: "Test port on regulator block",
+            desc: "Compare main pressures (p1, p2 = 300 bar) against cross-sensing pressure reaching the regulator.",
+            poka: "Block regulator disassembly before measuring the signal-line pressure.",
+            mainLabel: "Main pressure p1 = p2 (bar)",
+            sigLabel: "Cross-sensing pressure at regulator (bar)",
+            delayLabel: "No noticeable delay in pressure rise",
+            errMsg: "Pressure delta > 10 bar or delay: fault is blockage, leak, or clogged pilot filter.",
+            okMsg: "Signal line OK (300 bar arrives without delay). Fault isolated to regulator conversion block."
+          },
+          {
+            id: "N04",
+            short: "04 Conversion",
+            title: "Node 04: Conversion (Spool & Swashplate)",
+            interface: "Control spool / servo piston / swashplate",
+            desc: "Run all three cross-load tests before servicing or replacing any component.",
+            poka: "Block full pump replacement: load P1 and P2 individually and together to isolate the fault.",
+            tests: [
+              { id: "A", label: "Test A: Only P1 = 300 bar", result: "Q2 decreases slowly and sticks." },
+              { id: "B", label: "Test B: Only P2 = 300 bar", result: "Q1 decreases normally." },
+              { id: "C", label: "Test C: P1 + P2 = 300 bar", result: "Q_total stays at 200 L/min (117.6 kW -> +17.6 kW overload)!" }
+            ],
+            runBtn: "Run Test",
+            doneBtn: "Done",
+            repairRequiredMsg: "All three tests completed! Root cause: Pump 2 cross-sensing piston or damping orifice is sticking.",
+            repairedMsg: "Damping orifice cleaned and spool serviced. Flow restored to 168 L/min (98.8 kW)."
+          },
+          {
+            id: "N05",
+            short: "05 Verify",
+            title: "Node 05: Verification & Handover",
+            interface: "Main line / drive shaft",
+            desc: "Confirm under combined load (p1 = p2 = 300 bar) that both flow and engine speed stay within limits, and enter the student's name for the certificate.",
+            poka: "Sign-off requires the student's name, flow (≤ 170 L/min), and stable RPM recorded in the same test run.",
+            studentNameLabel: "Student Name (for certificate):",
+            studentPlaceholder: "First Last",
+            errName: "Enter the student's name before confirming the certificate (Poka-Yoke requirement).",
+            flowLabel: "Measured total flow Q_total (L/min):",
+            rpmCheckLabel: "Engine RPM stays stable without stalling",
+            errMsg: "Values do not meet zero-defect criteria. Return to Node 04 and re-check the regulator.",
+            certTitle: "Zero-Defect Certificate – Repair Verified",
+            certStudentLabel: "Completed by:",
+            certBody: "Excavator dual-pump cross-sensing action chain (Nodes 01–05) completed successfully. Power balance stays below 100 kW (168 L/min / 98.8 kW)."
+          }
+        ],
+        copyright: "© 2026 Copyright Notice: This material and simulator are permitted for educational use (non-commercial redistribution)."
+      }
+    };
+
+    let state = {
+      lang: "fi",
+      currentIdx: 0,
+      completed: [false, false, false, false, false],
+      oilTemp: 55,
+      oilLevelOk: false,
+      n02Choice: null,
+      mainP: 300,
+      sigP: 300,
+      noDelay: false,
+      testsDone: { A: false, B: false, C: false },
+      repaired: false,
+      studentName: "",
+      verifyFlow: 168,
+      verifyRpmOk: false,
+      finished: false,
+      activeFlow: 200,
+      feedback: null,
+      logs: []
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function calcPower(p, q, eta = PARAMETERS.totalEfficiency) {
+      return (p * q) / (600 * eta);
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-fi").classList.toggle("active", lang === "fi");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      render();
+    }
+
+    function addLog(text) {
+      const time = new Date().toLocaleTimeString();
+      state.logs.unshift(`[${time}] ${text}`);
+    }
+
+    function resetSimulator() {
+      const lang = state.lang;
+      state = {
+        lang,
+        currentIdx: 0,
+        completed: [false, false, false, false, false],
+        oilTemp: 55,
+        oilLevelOk: false,
+        n02Choice: null,
+        mainP: 300,
+        sigP: 300,
+        noDelay: false,
+        testsDone: { A: false, B: false, C: false },
+        repaired: false,
+        studentName: "",
+        verifyFlow: 168,
+        verifyRpmOk: false,
+        finished: false,
+        activeFlow: 200,
+        feedback: null,
+        logs: []
+      };
+      render();
+    }
+
+    function goNext() {
+      if (state.currentIdx < 4 && state.completed[state.currentIdx]) {
+        state.currentIdx++;
+        state.feedback = null;
+        render();
+      }
+    }
+
+    function verifyN01() {
+      const t = I18N[state.lang].nodes[0];
+      const temp = Number(document.getElementById("n01-temp").value);
+      const lvl = document.getElementById("n01-level").checked;
+      state.oilTemp = temp;
+      state.oilLevelOk = lvl;
+      if (temp < 50 || temp > 60) {
+        state.feedback = { type: "err", text: t.errTemp };
+      } else if (!lvl) {
+        state.feedback = { type: "err", text: t.errLevel };
+      } else {
+        state.completed[0] = true;
+        state.feedback = { type: "ok", text: t.okMsg };
+        addLog(`N01 OK (${temp} °C)`);
+      }
+      render();
+    }
+
+    function chooseN02(isOk) {
+      const t = I18N[state.lang].nodes[1];
+      state.n02Choice = isOk ? "ok" : "fault";
+      if (isOk) {
+        state.completed[1] = true;
+        state.feedback = { type: "ok", text: t.okMsg };
+        addLog("N02 OK (Engine RPM stable)");
+      } else {
+        state.completed[1] = false;
+        state.feedback = { type: "err", text: t.errMsg };
+        addLog("N02 DIVERT -> Engine check");
+      }
+      render();
+    }
+
+    function verifyN03() {
+      const t = I18N[state.lang].nodes[2];
+      const mp = Number(document.getElementById("n03-main").value);
+      const sp = Number(document.getElementById("n03-sig").value);
+      const nd = document.getElementById("n03-delay").checked;
+      state.mainP = mp;
+      state.sigP = sp;
+      state.noDelay = nd;
+      if (Math.abs(mp - sp) > 10 || !nd) {
+        state.completed[2] = false;
+        state.feedback = { type: "err", text: t.errMsg };
+        addLog(`N03 FAULT (Δ=${Math.abs(mp - sp)} bar)`);
+      } else {
+        state.completed[2] = true;
+        state.feedback = { type: "ok", text: t.okMsg };
+        addLog(`N03 OK (${mp}/${sp} bar)`);
+      }
+      render();
+    }
+
+    function runCrossTest(id) {
+      state.testsDone[id] = true;
+      addLog(`N04 Cross-load Test ${id}`);
+      const allDone = state.testsDone.A && state.testsDone.B && state.testsDone.C;
+      if (allDone && !state.repaired) {
+        state.feedback = { type: "info", text: I18N[state.lang].nodes[3].repairRequiredMsg };
+      }
+      render();
+    }
+
+    function performRepair() {
+      state.repaired = true;
+      state.activeFlow = 168;
+      state.completed[3] = true;
+      state.feedback = { type: "ok", text: I18N[state.lang].nodes[3].repairedMsg };
+      addLog("N04 Repair completed -> Q=168 L/min");
+      render();
+    }
+
+    function verifyN05() {
+      const t = I18N[state.lang].nodes[4];
+      const name = document.getElementById("n05-name").value.trim();
+      const flow = Number(document.getElementById("n05-flow").value);
+      const rpmOk = document.getElementById("n05-rpm").checked;
+      state.studentName = name;
+      state.verifyFlow = flow;
+      state.verifyRpmOk = rpmOk;
+      state.activeFlow = flow;
+      const p = calcPower(PARAMETERS.testPressureBar, flow);
+
+      if (!name) {
+        state.completed[4] = false;
+        state.finished = false;
+        state.feedback = { type: "err", text: t.errName };
+        render();
+        return;
+      }
+
+      if (flow <= 170 && p <= 100 && rpmOk) {
+        state.completed[4] = true;
+        state.finished = true;
+        state.feedback = { type: "ok", text: t.certTitle };
+        addLog(`N05 ZERO-DEFECT (${name}: ${flow} L/min, ${p.toFixed(1)} kW)`);
+      } else {
+        state.completed[4] = false;
+        state.finished = false;
+        state.feedback = { type: "err", text: t.errMsg };
+        addLog(`N05 RETRY (${name}: ${flow} L/min, ${p.toFixed(1)} kW)`);
+      }
+      render();
+    }
+
+    function render() {
+      const dict = I18N[state.lang];
+      document.getElementById("app-title").textContent = dict.title;
+      document.getElementById("app-subtitle").textContent = dict.subtitle;
+      document.getElementById("telemetry-title").textContent = dict.telemetryTitle;
+      document.getElementById("lbl-pmax").textContent = dict.lblPmax;
+      document.getElementById("lbl-eta").textContent = dict.lblEta;
+      document.getElementById("lbl-pressure").textContent = dict.lblPressure;
+      document.getElementById("lbl-qallowed").textContent = dict.lblQallowed;
+      document.getElementById("lbl-qcurrent").textContent = dict.lblQcurrent;
+      document.getElementById("lbl-pcurrent").textContent = dict.lblPcurrent;
+      document.getElementById("log-title").textContent = dict.logTitle;
+      document.getElementById("btn-reset").textContent = dict.btnReset;
+      document.getElementById("copyright-footer").textContent = dict.copyright;
+
+      const pNow = calcPower(PARAMETERS.testPressureBar, state.activeFlow);
+      const diff = pNow - PARAMETERS.maxEnginePowerKw;
+      const qEl = document.getElementById("val-qcurrent");
+      const pEl = document.getElementById("val-pcurrent");
+      qEl.textContent = `${state.activeFlow} L/min`;
+      if (diff > 0) {
+        pEl.textContent = `${pNow.toFixed(1)} kW (+${diff.toFixed(1)} kW ${dict.overloadText})`;
+        pEl.className = "metric-val bad";
+      } else {
+        pEl.textContent = `${pNow.toFixed(1)} kW (${dict.withinLimitText})`;
+        pEl.className = "metric-val good";
+      }
+
+      const stepper = document.getElementById("stepper");
+      stepper.innerHTML = dict.nodes.map((n, idx) => {
+        const cls = ["step-pill"];
+        if (idx === state.currentIdx) cls.push("active");
+        if (state.completed[idx]) cls.push("done");
+        return `<div class="${cls.join(" ")}"><strong>${n.id}</strong>${n.short}</div>`;
+      }).join("");
+
+      const logList = document.getElementById("log-list");
+      logList.innerHTML = state.logs.length
+        ? state.logs.map((l) => `<div style="margin-bottom:4px;">${escapeHtml(l)}</div>`).join("")
+        : dict.logEmpty;
+
+      const node = dict.nodes[state.currentIdx];
+      let bodyHtml = "";
+
+      if (state.currentIdx === 0) {
+        bodyHtml = `
+          <div class="control-group">
+            <label for="n01-temp">${node.tempLabel} <span id="n01-temp-val">${state.oilTemp}</span> °C</label>
+            <input type="range" id="n01-temp" min="20" max="80" value="${state.oilTemp}"
+              oninput="document.getElementById('n01-temp-val').textContent=this.value" />
+            <label class="checkbox-row">
+              <input type="checkbox" id="n01-level" ${state.oilLevelOk ? "checked" : ""} />
+              <span>${node.levelLabel}</span>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" onclick="verifyN01()">${dict.btnVerify}</button>
+            <button type="button" class="btn success" onclick="goNext()" ${state.completed[0] ? "" : "disabled"}>${dict.btnNext}</button>
+          </div>
+        `;
+      } else if (state.currentIdx === 1) {
+        bodyHtml = `
+          <div class="control-group">
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="btn ${state.n02Choice === "ok" ? "success" : ""}" onclick="chooseN02(true)">${node.optOk}</button>
+              <button type="button" class="btn ${state.n02Choice === "fault" ? "primary" : ""}" onclick="chooseN02(false)">${node.optFault}</button>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn success" onclick="goNext()" ${state.completed[1] ? "" : "disabled"}>${dict.btnNext}</button>
+          </div>
+        `;
+      } else if (state.currentIdx === 2) {
+        bodyHtml = `
+          <div class="control-group">
+            <label for="n03-main">${node.mainLabel}</label>
+            <input type="number" id="n03-main" value="${state.mainP}" />
+            <label for="n03-sig" style="margin-top:10px;">${node.sigLabel}</label>
+            <input type="number" id="n03-sig" value="${state.sigP}" />
+            <label class="checkbox-row">
+              <input type="checkbox" id="n03-delay" ${state.noDelay ? "checked" : ""} />
+              <span>${node.delayLabel}</span>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" onclick="verifyN03()">${dict.btnVerify}</button>
+            <button type="button" class="btn success" onclick="goNext()" ${state.completed[2] ? "" : "disabled"}>${dict.btnNext}</button>
+          </div>
+        `;
+      } else if (state.currentIdx === 3) {
+        const allTests = state.testsDone.A && state.testsDone.B && state.testsDone.C;
+        bodyHtml = `
+          <div class="control-group">
+            ${node.tests.map((test) => {
+              const done = state.testsDone[test.id];
+              return `
+                <div class="test-item ${done ? "done" : ""}">
+                  <div>
+                    <strong>${test.label}</strong>
+                    <div style="font-size:0.85rem;color:var(--muted);">${done ? test.result : "—"}</div>
+                  </div>
+                  <button type="button" class="btn ${done ? "success" : "primary"}" onclick="runCrossTest('${test.id}')">
+                    ${done ? node.doneBtn : node.runBtn}
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" onclick="performRepair()" ${allTests && !state.repaired ? "" : "disabled"}>${dict.btnRepair}</button>
+            <button type="button" class="btn success" onclick="goNext()" ${state.completed[3] ? "" : "disabled"}>${dict.btnNext}</button>
+          </div>
+        `;
+      } else if (state.currentIdx === 4) {
+        if (state.finished) {
+          bodyHtml = `
+            <div class="certificate">
+              <h2 style="margin-top:0;color:#86efac;">${node.certTitle}</h2>
+              <div class="cert-student">${node.certStudentLabel} ${escapeHtml(state.studentName)}</div>
+              <p>${node.certBody}</p>
+              <p style="font-size:0.85rem;color:var(--muted);">${new Date().toLocaleString()}</p>
+              <div class="btn-row" style="justify-content:center;">
+                <button type="button" class="btn success" onclick="window.print()">${dict.btnPrint}</button>
+              </div>
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <div class="control-group">
+              <label for="n05-name">${node.studentNameLabel}</label>
+              <input type="text" id="n05-name" placeholder="${node.studentPlaceholder}" value="${escapeHtml(state.studentName)}" />
+              <label for="n05-flow" style="margin-top:10px;">${node.flowLabel}</label>
+              <input type="number" id="n05-flow" value="${state.verifyFlow}" />
+              <label class="checkbox-row">
+                <input type="checkbox" id="n05-rpm" ${state.verifyRpmOk ? "checked" : ""} />
+                <span>${node.rpmCheckLabel}</span>
+              </label>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" onclick="verifyN05()">${dict.btnVerify}</button>
+            </div>
+          `;
+        }
+      }
+
+      const feedbackHtml = state.feedback
+        ? `<div class="status-msg ${state.feedback.type}">${escapeHtml(state.feedback.text)}</div>`
+        : "";
+
+      document.getElementById("node-container").innerHTML = `
+        <div class="card">
+          <div class="meta-row">
+            <span class="badge interface">${dict.interfaceLabel} ${node.interface}</span>
+          </div>
+          <h2>${node.title}</h2>
+          <p style="margin-top:4px;color:var(--muted);">${node.desc}</p>
+          <div class="poka-box"><strong>${dict.pokaLabel}</strong> ${node.poka}</div>
+          ${bodyHtml}
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
