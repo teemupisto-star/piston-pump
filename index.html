@@ -265,7 +265,7 @@
         btnReset: "Aloita alusta",
         btnNext: "Seuraava solmu →",
         btnVerify: "Varmista mittaus",
-        btnRepair: "Puhdista vaimennuskuristin / huolla säätökara",
+        btnRepair: "Puhdista P2-vaimennuskuristin / huolla säätökara",
         btnPrint: "Tulosta todistus",
         pokaLabel: "Poka-Yoke-portti:",
         interfaceLabel: "Rajapinta:",
@@ -328,34 +328,37 @@
             short: "04 Muunnos",
             title: "Solmu 04: Muunnos (kara ja vinolevy)",
             interface: "Säätökara / vaimennuskuristin / vinolevy",
-            desc: "Suorita ristiinkuormitustestit A–C ja tutki vaimennuskuristimen sijaintia (ISO 1219 / Akaan vaakunan muuriankkuri 90° kierrettynä).",
+            desc: "Suorita ristiinkuormitustestit A–C ja vertaa tervettä P2→P1 -kanavaa sekä vikaantunutta P1→P2 -kanavaa (ISO 1219 / Akaan vaakunan muuriankkuri 90° kierrettynä).",
             poka: "Estä koko pumpun vaihto: kuormita P1 ja P2 erikseen ja ristiin vian paikantamiseksi.",
             tabBlock: "Lohkokaavio",
             tabIso: "ISO 1219",
-            svgTitle: "Pelkistetty rajapintakaavio: vaimennuskuristimen sijainti",
-            isoTitle: "ISO 1219 -hydrauliikkakaavio (pumpputyypistä riippuen tarkat kanavat vaihtelevat)",
-            svgMain: "Pääpaine p1 / p2",
-            svgPort: "Mittausnippa",
+            svgTitle: "Pelkistetty rajapintakaavio: erilliset ristiinsäätökanavat",
+            isoTitle: "ISO 1219 -hydrauliikkakaavio (erilliset ristiinsäätökanavat; tarkat kanavat vaihtelevat pumpputyypeittäin)",
+            svgMainP2: "P2-pääpaine",
+            svgMainP1: "P1-pääpaine",
+            svgPort: "Mittausnippa M",
             svgNode3: "(Solmu 03)",
             svgOrifice: "Vaimennuskuristin",
-            svgOrificeSub: "Säätölohkon sisällä",
-            svgPiston: "Ristiinsäätömäntä",
+            svgOrificeOk: "Kuristin (OK)",
+            svgPistonP1: "P1-säätömäntä",
+            svgPistonP2: "P2-säätömäntä",
             svgPistonSub: "ja säätökara",
-            svgSwash: "Vinolevy (α)",
+            svgSwash1: "Vinolevy (α1)",
+            svgSwash2: "Vinolevy (α2)",
             isoEngine: "Diesel",
             isoP1: "Pumppu 1 (P1)",
             isoP2: "Pumppu 2 (P2)",
-            isoRegTitle: "Ristiinsäätölohko / Regulator",
+            isoRegP1: "P1 Reg (P2 → P1) — OK",
+            isoRegP2: "P2 Reg (P1 → P2)",
             isoPortM: "Mittausnippa M (Solmu 03)",
             isoOrificeSub: "ISO 1219 kiinteä kuristin",
             isoServo: "Säätösylinteri + jousi",
-            isoTank: "T (Säiliö)",
-            isoOutOk: "Q_kok = 168 L/min (98,8 kW)",
-            isoOutFault: "Q_kok = 200 L/min (117,6 kW!)",
-            svgCaptionIdle: "Klikkaa vaimennuskuristinta nähdäksesi sen roolin rajapinnassa.",
-            svgCaptionFault: "Vika paikannettu! Epäpuhtauksien tukkima kuristin viivästyttää signaalia säätökaralle.",
-            svgCaptionOk: "Kuristin puhdas: painesignaali kulkee tasaisesti ja vinolevy kääntyy viiveettä.",
-            orificeInfo: "Vaimennuskuristin tasaa painepiikkejä mittausnipan (Solmu 03) ja säätökaran välillä. Öljyn epäpuhtaudet (2–5 µm / hartsi) tukkivat tai jumittavat sen helposti, vaikka ulkoinen mittari näyttäisi normaalia 300 bar lukemaa.",
+            isoOutOk: "Yhteensä: Q_kok = 168 L/min (98,8 kW)",
+            isoOutFault: "Yhteensä: Q_kok = 200 L/min (117,6 kW!)",
+            svgCaptionIdle: "Klikkaa P2-kanavan vaimennuskuristinta nähdäksesi sen roolin rajapinnassa.",
+            svgCaptionFault: "Vika paikannettu P1→P2 -kanavaan! P2:n tukkeutunut kuristin viivästyttää signaalia, kun P2→P1 toimii normaalisti.",
+            svgCaptionOk: "P2-kuristin puhdas: molemmat ristiinsäätökanavat toimivat viiveettä (84 + 84 = 168 L/min).",
+            orificeInfo: "Vaimennuskuristin tasaa painepiikkejä mittausnipan (Solmu 03) ja P2:n säätökaran välillä. Öljyn epäpuhtaudet (2–5 µm / hartsi) tukkivat sen helposti, jolloin P2 takertelee vaikka P1 toimii normaalisti ja ulkoinen mittari näyttää 300 bar.",
             tests: [
               { id: "A", label: "Testi A: Vain P1 = 300 bar", result: "Q2 pienenee hitaasti ja takertelee." },
               { id: "B", label: "Testi B: Vain P2 = 300 bar", result: "Q1 pienenee normaalisti." },
@@ -364,7 +367,7 @@
             runBtn: "Aja testi",
             doneBtn: "Tehty",
             repairRequiredMsg: "Kaikki kolme testiä tehty! Juurisyy: pumpun 2 ristiinsäätömäntä tai vaimennuskuristin takertelee.",
-            repairedMsg: "Vaimennuskuristin puhdistettu ja kara huollettu. Tuotto palautui tasolle 168 L/min (98,8 kW)."
+            repairedMsg: "P2-vaimennuskuristin puhdistettu ja kara huollettu. Tuotto palautui tasolle 168 L/min (98,8 kW)."
           },
           {
             id: "N05",
@@ -401,7 +404,7 @@
         btnReset: "Reset Simulator",
         btnNext: "Next Node →",
         btnVerify: "Verify Measurement",
-        btnRepair: "Clean damping orifice / service spool",
+        btnRepair: "Clean P2 damping orifice / service spool",
         btnPrint: "Print Certificate",
         pokaLabel: "Poka-Yoke Gate:",
         interfaceLabel: "Interface:",
@@ -464,34 +467,37 @@
             short: "04 Conversion",
             title: "Node 04: Conversion (Spool & Swashplate)",
             interface: "Control spool / damping orifice / swashplate",
-            desc: "Run cross-load tests A–C and inspect the damping orifice location (ISO 1219 curved restriction symbol).",
+            desc: "Run cross-load tests A–C and compare the healthy P2→P1 channel against the faulty P1→P2 channel (ISO 1219 curved restriction symbol).",
             poka: "Block full pump replacement: load P1 and P2 individually and together to isolate the fault.",
             tabBlock: "Block Diagram",
             tabIso: "ISO 1219",
-            svgTitle: "Simplified Interface Diagram: Damping Orifice Location",
-            isoTitle: "ISO 1219 Hydraulic Schematic (exact passages vary by pump type)",
-            svgMain: "Main pressure p1 / p2",
-            svgPort: "Test port",
+            svgTitle: "Simplified Interface Diagram: Separate Cross-Sensing Channels",
+            isoTitle: "ISO 1219 Hydraulic Schematic (separate cross-sensing channels; exact passages vary by pump type)",
+            svgMainP2: "P2 main pressure",
+            svgMainP1: "P1 main pressure",
+            svgPort: "Test port M",
             svgNode3: "(Node 03)",
             svgOrifice: "Damping orifice",
-            svgOrificeSub: "Inside regulator",
-            svgPiston: "Cross-sensing",
-            svgPistonSub: "piston & spool",
-            svgSwash: "Swashplate (α)",
+            svgOrificeOk: "Orifice (OK)",
+            svgPistonP1: "P1 sensing piston",
+            svgPistonP2: "P2 sensing piston",
+            svgPistonSub: "& control spool",
+            svgSwash1: "Swashplate (α1)",
+            svgSwash2: "Swashplate (α2)",
             isoEngine: "Diesel",
             isoP1: "Pump 1 (P1)",
             isoP2: "Pump 2 (P2)",
-            isoRegTitle: "Cross-Sensing Regulator Block",
+            isoRegP1: "P1 Reg (P2 → P1) — OK",
+            isoRegP2: "P2 Reg (P1 → P2)",
             isoPortM: "Test port M (Node 03)",
             isoOrificeSub: "ISO 1219 fixed orifice",
             isoServo: "Servo piston + spring",
-            isoTank: "T (Tank)",
-            isoOutOk: "Q_total = 168 L/min (98.8 kW)",
-            isoOutFault: "Q_total = 200 L/min (117.6 kW!)",
-            svgCaptionIdle: "Click the damping orifice to inspect its role in the interface.",
-            svgCaptionFault: "Fault isolated! Contaminants clogging the orifice delay the signal reaching the spool.",
-            svgCaptionOk: "Orifice clean: signal flows smoothly and the swashplate adjusts without delay.",
-            orificeInfo: "The damping orifice dampens pressure spikes between test port M (Node 03) and the spool. Oil contaminants (2–5 µm / varnish) easily clog or stick it even while the external gauge reads 300 bar.",
+            isoOutOk: "Total: Q_total = 168 L/min (98.8 kW)",
+            isoOutFault: "Total: Q_total = 200 L/min (117.6 kW!)",
+            svgCaptionIdle: "Click the P2 damping orifice to inspect its role in the interface.",
+            svgCaptionFault: "Fault isolated to P1→P2! The clogged P2 orifice delays the signal while P2→P1 stays normal.",
+            svgCaptionOk: "P2 orifice clean: both cross-sensing channels respond smoothly (84 + 84 = 168 L/min).",
+            orificeInfo: "The damping orifice dampens pressure spikes between test port M (Node 03) and the P2 control spool. Contaminants (2–5 µm / varnish) easily clog it, making P2 stick while P1 behaves normally and the gauge reads 300 bar.",
             tests: [
               { id: "A", label: "Test A: Only P1 = 300 bar", result: "Q2 decreases slowly and sticks." },
               { id: "B", label: "Test B: Only P2 = 300 bar", result: "Q1 decreases normally." },
@@ -500,7 +506,7 @@
             runBtn: "Run Test",
             doneBtn: "Done",
             repairRequiredMsg: "All three tests completed! Root cause: Pump 2 cross-sensing piston or damping orifice is sticking.",
-            repairedMsg: "Damping orifice cleaned and spool serviced. Flow restored to 168 L/min (98.8 kW)."
+            repairedMsg: "P2 damping orifice cleaned and spool serviced. Flow restored to 168 L/min (98.8 kW)."
           },
           {
             id: "N05",
@@ -684,130 +690,175 @@
 
     function buildBlockSvg(node, allTests, repaired) {
       const isFault = allTests && !repaired;
-      const orificeStroke = repaired ? "#22c55e" : (isFault ? "#ef4444" : "#f97316");
-      const orificeFill = repaired ? "rgba(34,197,94,0.18)" : (isFault ? "rgba(239,68,68,0.22)" : "rgba(249,115,22,0.15)");
-      const lineStroke = repaired ? "#22c55e" : (isFault ? "#ef4444" : "#94a3b8");
+      const p2Stroke = repaired ? "#22c55e" : (isFault ? "#ef4444" : "#f97316");
+      const p2Fill = repaired ? "rgba(34,197,94,0.16)" : (isFault ? "rgba(239,68,68,0.22)" : "rgba(249,115,22,0.14)");
+      const p2Line = repaired ? "#22c55e" : (isFault ? "#ef4444" : "#94a3b8");
 
       return `
         <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;color:#e2e8f0;">${node.svgTitle}</div>
-        <svg viewBox="0 0 640 165" width="100%" role="img" aria-label="${node.svgTitle}">
+        <svg viewBox="0 0 650 265" width="100%" role="img" aria-label="${node.svgTitle}">
           <defs>
-            <marker id="arr-blk" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-              <polygon points="0 0, 8 4, 0 8" fill="${lineStroke}" />
+            <marker id="arr-ok" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <polygon points="0 0, 8 4, 0 8" fill="#22c55e" />
+            </marker>
+            <marker id="arr-p2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <polygon points="0 0, 8 4, 0 8" fill="${p2Line}" />
             </marker>
           </defs>
-          <rect x="8" y="52" width="110" height="58" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
-          <text x="63" y="76" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgMain}</text>
-          <text x="63" y="95" text-anchor="middle" fill="#fdba74" font-size="11">300 bar</text>
 
-          <line x1="118" y1="81" x2="152" y2="81" stroke="#94a3b8" stroke-width="2" />
-          <circle cx="152" cy="81" r="7" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-          <line x1="152" y1="74" x2="152" y2="42" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 2" />
-          <rect x="104" y="6" width="96" height="36" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1" />
-          <text x="152" y="21" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="700">${node.svgPort}</text>
-          <text x="152" y="34" text-anchor="middle" fill="#7dd3fc" font-size="9">${node.svgNode3}</text>
+          <!-- Top Channel: P2 -> P1 (Healthy) -->
+          <text x="12" y="20" fill="#86efac" font-size="10.5" font-weight="700">${node.isoRegP1}</text>
+          <rect x="12" y="28" width="112" height="58" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.5" />
+          <text x="68" y="53" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgMainP2}</text>
+          <text x="68" y="72" text-anchor="middle" fill="#86efac" font-size="11">300 bar</text>
 
-          <line x1="159" y1="81" x2="210" y2="81" stroke="#94a3b8" stroke-width="2" />
-          <rect x="200" y="30" width="290" height="106" rx="10" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4" />
-          <text x="345" y="152" text-anchor="middle" fill="#94a3b8" font-size="10">${node.svgOrificeSub}</text>
+          <line x1="124" y1="57" x2="210" y2="57" stroke="#22c55e" stroke-width="2" />
 
-          <!-- Corrected ISO 1219 orifice (Akaa coat of arms rotated 90°) -->
+          <rect x="210" y="26" width="122" height="62" rx="9" fill="rgba(34,197,94,0.12)" stroke="#22c55e" stroke-width="2" />
+          <line x1="210" y1="53" x2="332" y2="53" stroke="#22c55e" stroke-width="2" />
+          <path d="M 248 36 Q 271 51 294 36" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M 248 70 Q 271 55 294 70" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" />
+          <text x="271" y="81" text-anchor="middle" fill="#86efac" font-size="10" font-weight="700">${node.svgOrificeOk}</text>
+
+          <line x1="332" y1="57" x2="372" y2="57" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-ok)" />
+          <rect x="374" y="28" width="114" height="58" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.5" />
+          <text x="431" y="53" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">${node.svgPistonP1}</text>
+          <text x="431" y="70" text-anchor="middle" fill="#cbd5e1" font-size="10">${node.svgPistonSub}</text>
+
+          <line x1="488" y1="57" x2="528" y2="57" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-ok)" />
+          <rect x="530" y="28" width="108" height="58" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.6" />
+          <text x="584" y="53" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgSwash1}</text>
+          <text x="584" y="72" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="700">84 L/min</text>
+
+          <!-- Divider -->
+          <line x1="12" y1="106" x2="638" y2="106" stroke="#334155" stroke-width="1" stroke-dasharray="4 4" />
+
+          <!-- Bottom Channel: P1 -> P2 (Faulty / Interactive) -->
+          <text x="12" y="128" fill="${isFault ? '#fca5a5' : (repaired ? '#86efac' : '#fdba74')}" font-size="10.5" font-weight="700">${node.isoRegP2}</text>
+          <rect x="12" y="156" width="112" height="58" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+          <text x="68" y="181" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgMainP1}</text>
+          <text x="68" y="200" text-anchor="middle" fill="#fdba74" font-size="11">300 bar</text>
+
+          <line x1="124" y1="185" x2="162" y2="185" stroke="#94a3b8" stroke-width="2" />
+          <circle cx="162" cy="185" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+          <line x1="162" y1="179" x2="162" y2="152" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 2" />
+          <rect x="114" y="120" width="96" height="32" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1" />
+          <text x="162" y="134" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-weight="700">${node.svgPort}</text>
+          <text x="162" y="146" text-anchor="middle" fill="#7dd3fc" font-size="8.5">${node.svgNode3}</text>
+
+          <line x1="168" y1="185" x2="210" y2="185" stroke="#94a3b8" stroke-width="2" />
+
           <g style="cursor:pointer;" onclick="showOrificeInfo()">
-            <rect x="212" y="42" width="122" height="78" rx="9" fill="${orificeFill}" stroke="${orificeStroke}" stroke-width="2.2" />
-            <line x1="212" y1="74" x2="334" y2="74" stroke="${orificeStroke}" stroke-width="2" />
-            <path d="M 250 56 Q 273 72 296 56" fill="none" stroke="${orificeStroke}" stroke-width="2.6" stroke-linecap="round" />
-            <path d="M 250 92 Q 273 76 296 92" fill="none" stroke="${orificeStroke}" stroke-width="2.6" stroke-linecap="round" />
-            ${isFault ? '<line x1="265" y1="66" x2="281" y2="82" stroke="#ef4444" stroke-width="2.6" /><line x1="281" y1="66" x2="265" y2="82" stroke="#ef4444" stroke-width="2.6" />' : ''}
-            <text x="273" y="108" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">${node.svgOrifice}</text>
+            <rect x="210" y="150" width="122" height="72" rx="9" fill="${p2Fill}" stroke="${p2Stroke}" stroke-width="2.2" />
+            <line x1="210" y1="180" x2="332" y2="180" stroke="${p2Stroke}" stroke-width="2" />
+            <path d="M 248 162 Q 271 177 294 162" fill="none" stroke="${p2Stroke}" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M 248 198 Q 271 183 294 198" fill="none" stroke="${p2Stroke}" stroke-width="2.6" stroke-linecap="round" />
+            ${isFault ? '<line x1="263" y1="172" x2="279" y2="188" stroke="#ef4444" stroke-width="2.6" /><line x1="279" y1="172" x2="263" y2="188" stroke="#ef4444" stroke-width="2.6" />' : ''}
+            <text x="271" y="213" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">${node.svgOrifice}</text>
           </g>
 
-          <line x1="334" y1="81" x2="364" y2="81" stroke="${lineStroke}" stroke-width="2.2" marker-end="url(#arr-blk)" />
-          <rect x="366" y="52" width="112" height="58" rx="8" fill="#1e293b" stroke="${orificeStroke}" stroke-width="1.6" />
-          <text x="422" y="76" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">${node.svgPiston}</text>
-          <text x="422" y="93" text-anchor="middle" fill="#cbd5e1" font-size="10">${node.svgPistonSub}</text>
+          <line x1="332" y1="185" x2="372" y2="185" stroke="${p2Line}" stroke-width="2.2" marker-end="url(#arr-p2)" />
+          <rect x="374" y="156" width="114" height="58" rx="8" fill="#1e293b" stroke="${p2Stroke}" stroke-width="1.6" />
+          <text x="431" y="181" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">${node.svgPistonP2}</text>
+          <text x="431" y="198" text-anchor="middle" fill="#cbd5e1" font-size="10">${node.svgPistonSub}</text>
 
-          <line x1="478" y1="81" x2="520" y2="81" stroke="${lineStroke}" stroke-width="2.2" marker-end="url(#arr-blk)" />
-          <rect x="522" y="52" width="108" height="58" rx="8" fill="#1e293b" stroke="${repaired ? '#22c55e' : '#64748b'}" stroke-width="1.6" />
-          <text x="576" y="77" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgSwash}</text>
-          <text x="576" y="96" text-anchor="middle" fill="${repaired ? '#86efac' : '#fca5a5'}" font-size="10.5" font-weight="700">${repaired ? '168 L/min' : '200 L/min'}</text>
+          <line x1="488" y1="185" x2="528" y2="185" stroke="${p2Line}" stroke-width="2.2" marker-end="url(#arr-p2)" />
+          <rect x="530" y="156" width="108" height="58" rx="8" fill="#1e293b" stroke="${p2Stroke}" stroke-width="1.6" />
+          <text x="584" y="181" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgSwash2}</text>
+          <text x="584" y="200" text-anchor="middle" fill="${repaired ? '#86efac' : '#fca5a5'}" font-size="10.5" font-weight="700">${repaired ? '84 L/min' : '116 L/min!'}</text>
+
+          <!-- Summary -->
+          <text x="325" y="248" text-anchor="middle" fill="${repaired ? '#86efac' : '#fca5a5'}" font-size="12" font-weight="700">${repaired ? node.isoOutOk : node.isoOutFault}</text>
         </svg>
       `;
     }
 
     function buildIsoSvg(node, allTests, repaired) {
       const isFault = allTests && !repaired;
-      const sigColor = repaired ? "#22c55e" : (isFault ? "#ef4444" : "#f97316");
-      const postOrificeColor = repaired ? "#22c55e" : (isFault ? "#94a3b8" : "#cbd5e1");
-      const outColor = repaired ? "#22c55e" : (isFault ? "#ef4444" : "#f97316");
+      const p2OrificeColor = repaired ? "#22c55e" : (isFault ? "#ef4444" : "#f97316");
+      const p2PostColor = repaired ? "#22c55e" : (isFault ? "#94a3b8" : "#cbd5e1");
+      const p1OrificeColor = "#22c55e";
 
       return `
         <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;color:#e2e8f0;">${node.isoTitle}</div>
-        <svg viewBox="0 0 860 300" width="100%" role="img" aria-label="${node.isoTitle}">
-          <rect x="20" y="118" width="90" height="64" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
-          <text x="65" y="146" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">${node.isoEngine}</text>
-          <text x="65" y="164" text-anchor="middle" fill="#94a3b8" font-size="11">100 kW</text>
+        <svg viewBox="0 0 880 340" width="100%" role="img" aria-label="${node.isoTitle}">
+          <rect x="16" y="136" width="84" height="68" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+          <text x="58" y="166" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">${node.isoEngine}</text>
+          <text x="58" y="184" text-anchor="middle" fill="#94a3b8" font-size="11">100 kW</text>
 
-          <line x1="110" y1="146" x2="210" y2="146" stroke="#cbd5e1" stroke-width="2" />
-          <line x1="110" y1="154" x2="210" y2="154" stroke="#cbd5e1" stroke-width="2" />
-          <line x1="175" y1="80" x2="175" y2="220" stroke="#cbd5e1" stroke-width="2" />
+          <line x1="100" y1="166" x2="170" y2="166" stroke="#cbd5e1" stroke-width="2" />
+          <line x1="100" y1="174" x2="170" y2="174" stroke="#cbd5e1" stroke-width="2" />
+          <line x1="150" y1="88" x2="150" y2="252" stroke="#cbd5e1" stroke-width="2" />
 
-          <circle cx="220" cy="80" r="28" fill="#1e293b" stroke="#f97316" stroke-width="2.4" />
-          <polygon points="220,52 212,68 228,68" fill="#f97316" />
-          <line x1="190" y1="108" x2="252" y2="50" stroke="#f8fafc" stroke-width="2" />
-          <polygon points="254,48 245,50 251,57" fill="#f8fafc" />
-          <text x="220" y="38" text-anchor="middle" fill="#fdba74" font-size="11.5" font-weight="700">${node.isoP1}</text>
+          <circle cx="195" cy="88" r="28" fill="#1e293b" stroke="#f97316" stroke-width="2.4" />
+          <polygon points="195,60 187,76 203,76" fill="#f97316" />
+          <line x1="165" y1="116" x2="227" y2="58" stroke="#f8fafc" stroke-width="2" />
+          <polygon points="229,56 220,58 226,65" fill="#f8fafc" />
+          <text x="195" y="46" text-anchor="middle" fill="#fdba74" font-size="11.5" font-weight="700">${node.isoP1}</text>
 
-          <circle cx="220" cy="220" r="28" fill="#1e293b" stroke="#f97316" stroke-width="2.4" />
-          <polygon points="220,192 212,208 228,208" fill="#f97316" />
-          <line x1="190" y1="248" x2="252" y2="190" stroke="#f8fafc" stroke-width="2" />
-          <polygon points="254,188 245,190 251,197" fill="#f8fafc" />
-          <text x="220" y="266" text-anchor="middle" fill="#fdba74" font-size="11.5" font-weight="700">${node.isoP2}</text>
+          <circle cx="195" cy="252" r="28" fill="#1e293b" stroke="#f97316" stroke-width="2.4" />
+          <polygon points="195,224 187,240 203,240" fill="#f97316" />
+          <line x1="165" y1="280" x2="227" y2="222" stroke="#f8fafc" stroke-width="2" />
+          <polygon points="229,220 220,222 226,229" fill="#f8fafc" />
+          <text x="195" y="298" text-anchor="middle" fill="#fdba74" font-size="11.5" font-weight="700">${node.isoP2}</text>
 
-          <line x1="248" y1="80" x2="365" y2="80" stroke="#f97316" stroke-width="3" />
-          <line x1="248" y1="220" x2="365" y2="220" stroke="#f97316" stroke-width="3" />
-          <text x="306" y="70" text-anchor="middle" fill="#fdba74" font-size="11">p1 = 300 bar</text>
-          <text x="306" y="240" text-anchor="middle" fill="#fdba74" font-size="11">p2 = 300 bar</text>
+          <line x1="223" y1="88" x2="310" y2="88" stroke="#f97316" stroke-width="3" />
+          <line x1="223" y1="252" x2="310" y2="252" stroke="#f97316" stroke-width="3" />
+          <text x="266" y="78" text-anchor="middle" fill="#fdba74" font-size="10.5">p1 = 300 bar</text>
+          <text x="266" y="270" text-anchor="middle" fill="#fdba74" font-size="10.5">p2 = 300 bar</text>
 
-          <line x1="330" y1="80" x2="330" y2="150" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" />
-          <line x1="330" y1="220" x2="330" y2="150" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" />
-          <circle cx="330" cy="150" r="5" fill="#38bdf8" />
-          <line x1="330" y1="150" x2="478" y2="150" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 3" />
+          <path d="M 290 252 L 290 198 L 370 88 L 470 88" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="5 3" />
+          <circle cx="290" cy="252" r="4" fill="#22c55e" />
 
-          <circle cx="395" cy="150" r="6" fill="#38bdf8" />
-          <line x1="395" y1="144" x2="395" y2="108" stroke="#38bdf8" stroke-width="1.8" />
-          <rect x="338" y="74" width="114" height="32" rx="6" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.2" />
-          <text x="395" y="90" text-anchor="middle" fill="#bae6fd" font-size="10.2" font-weight="700">${node.isoPortM}</text>
-          <text x="395" y="102" text-anchor="middle" fill="#7dd3fc" font-size="9.5">300 bar</text>
+          <path d="M 290 88 L 290 142 L 370 252 L 470 252" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 3" />
+          <circle cx="290" cy="88" r="4" fill="#38bdf8" />
 
-          <rect x="445" y="54" width="380" height="196" rx="12" fill="rgba(30,41,59,0.45)" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 5" />
-          <text x="635" y="44" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">${node.isoRegTitle}</text>
+          <circle cx="405" cy="252" r="5" fill="#38bdf8" />
+          <line x1="405" y1="247" x2="405" y2="210" stroke="#38bdf8" stroke-width="1.6" />
+          <rect x="350" y="182" width="110" height="28" rx="6" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.2" />
+          <text x="405" y="196" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-weight="700">${node.isoPortM}</text>
+          <text x="405" y="207" text-anchor="middle" fill="#7dd3fc" font-size="8.5">300 bar</text>
 
-          <!-- Corrected ISO 1219 orifice (Akaa coat of arms rotated 90°) -->
+          <rect x="445" y="34" width="405" height="108" rx="10" fill="rgba(30,41,59,0.45)" stroke="#22c55e" stroke-width="1.4" stroke-dasharray="6 4" />
+          <text x="647" y="26" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="700">${node.isoRegP1}</text>
+
+          <rect x="470" y="58" width="90" height="60" rx="8" fill="rgba(34,197,94,0.12)" stroke="${p1OrificeColor}" stroke-width="2" />
+          <line x1="470" y1="88" x2="560" y2="88" stroke="${p1OrificeColor}" stroke-width="2" />
+          <path d="M 494 70 Q 515 84 536 70" fill="none" stroke="${p1OrificeColor}" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M 494 106 Q 515 92 536 106" fill="none" stroke="${p1OrificeColor}" stroke-width="2.4" stroke-linecap="round" />
+          <text x="515" y="133" text-anchor="middle" fill="#86efac" font-size="9.5">OK</text>
+
+          <line x1="560" y1="88" x2="625" y2="88" stroke="#22c55e" stroke-width="2.2" />
+          <rect x="625" y="64" width="90" height="48" rx="4" fill="#1e293b" stroke="#22c55e" stroke-width="1.8" />
+          <line x1="653" y1="64" x2="653" y2="112" stroke="#f8fafc" stroke-width="3" />
+          <polyline points="668,88 674,78 680,98 686,78 692,98 698,78 704,88" fill="none" stroke="#fde047" stroke-width="2" />
+          <line x1="715" y1="88" x2="740" y2="88" stroke="#22c55e" stroke-width="2.2" />
+          <rect x="740" y="62" width="88" height="52" rx="6" fill="#0f172a" stroke="#22c55e" stroke-width="2" />
+          <text x="784" y="84" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">α1</text>
+          <text x="784" y="102" text-anchor="middle" fill="#86efac" font-size="10" font-weight="700">84 L/min</text>
+
+          <rect x="445" y="198" width="405" height="108" rx="10" fill="rgba(30,41,59,0.45)" stroke="${p2OrificeColor}" stroke-width="1.6" stroke-dasharray="6 4" />
+          <text x="647" y="190" text-anchor="middle" fill="${isFault ? '#fca5a5' : (repaired ? '#86efac' : '#fdba74')}" font-size="10.5" font-weight="700">${node.isoRegP2}</text>
+
           <g style="cursor:pointer;" onclick="showOrificeInfo()">
-            <rect x="478" y="114" width="96" height="72" rx="8" fill="${repaired ? 'rgba(34,197,94,0.14)' : (isFault ? 'rgba(239,68,68,0.20)' : 'rgba(249,115,22,0.14)')}" stroke="${sigColor}" stroke-width="2.2" />
-            <line x1="478" y1="150" x2="574" y2="150" stroke="${sigColor}" stroke-width="2" />
-            <path d="M 502 128 Q 526 146 550 128" fill="none" stroke="${sigColor}" stroke-width="2.6" stroke-linecap="round" />
-            <path d="M 502 172 Q 526 154 550 172" fill="none" stroke="${sigColor}" stroke-width="2.6" stroke-linecap="round" />
-            ${isFault ? '<line x1="518" y1="142" x2="534" y2="158" stroke="#ef4444" stroke-width="3" /><line x1="534" y1="142" x2="518" y2="158" stroke="#ef4444" stroke-width="3" />' : ''}
-            <text x="526" y="202" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgOrifice}</text>
-            <text x="526" y="216" text-anchor="middle" fill="#94a3b8" font-size="9.5">${node.isoOrificeSub}</text>
+            <rect x="470" y="222" width="90" height="60" rx="8" fill="${repaired ? 'rgba(34,197,94,0.14)' : (isFault ? 'rgba(239,68,68,0.22)' : 'rgba(249,115,22,0.14)')}" stroke="${p2OrificeColor}" stroke-width="2.2" />
+            <line x1="470" y1="252" x2="560" y2="252" stroke="${p2OrificeColor}" stroke-width="2" />
+            <path d="M 494 234 Q 515 248 536 234" fill="none" stroke="${p2OrificeColor}" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 494 270 Q 515 256 536 270" fill="none" stroke="${p2OrificeColor}" stroke-width="2.5" stroke-linecap="round" />
+            ${isFault ? '<line x1="507" y1="244" x2="523" y2="260" stroke="#ef4444" stroke-width="2.8" /><line x1="523" y1="244" x2="507" y2="260" stroke="#ef4444" stroke-width="2.8" />' : ''}
+            <text x="515" y="297" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700">${node.svgOrifice}</text>
           </g>
 
-          <line x1="574" y1="150" x2="626" y2="150" stroke="${postOrificeColor}" stroke-width="2.4" stroke-dasharray="${isFault ? '4 4' : 'none'}" />
-          <rect x="626" y="126" width="90" height="48" rx="4" fill="#1e293b" stroke="${postOrificeColor}" stroke-width="2" />
-          <line x1="654" y1="126" x2="654" y2="174" stroke="#f8fafc" stroke-width="3" />
-          <polyline points="670,150 676,140 682,160 688,140 694,160 700,140 706,150" fill="none" stroke="#fde047" stroke-width="2" />
-          <line x1="716" y1="150" x2="735" y2="150" stroke="${outColor}" stroke-width="2.5" />
-          <text x="671" y="114" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700">${node.isoServo}</text>
+          <line x1="560" y1="252" x2="625" y2="252" stroke="${p2PostColor}" stroke-width="2.2" stroke-dasharray="${isFault ? '4 4' : 'none'}" />
+          <rect x="625" y="228" width="90" height="48" rx="4" fill="#1e293b" stroke="${p2PostColor}" stroke-width="1.8" />
+          <line x1="653" y1="228" x2="653" y2="276" stroke="#f8fafc" stroke-width="3" />
+          <polyline points="668,252 674,242 680,262 686,242 692,262 698,242 704,252" fill="none" stroke="#fde047" stroke-width="2" />
+          <line x1="715" y1="252" x2="740" y2="252" stroke="${p2OrificeColor}" stroke-width="2.2" />
+          <rect x="740" y="226" width="88" height="52" rx="6" fill="#0f172a" stroke="${p2OrificeColor}" stroke-width="2" />
+          <text x="784" y="248" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">α2</text>
+          <text x="784" y="266" text-anchor="middle" fill="${repaired ? '#86efac' : '#fca5a5'}" font-size="10" font-weight="700">${repaired ? '84 L/min' : '116 L/min!'}</text>
 
-          <rect x="735" y="124" width="76" height="52" rx="6" fill="#0f172a" stroke="${outColor}" stroke-width="2" />
-          <text x="773" y="146" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">α</text>
-          <text x="773" y="164" text-anchor="middle" fill="${outColor}" font-size="10.5" font-weight="700">${repaired ? 'OK' : (isFault ? 'MAX' : 'CHK')}</text>
-
-          <text x="670" y="232" text-anchor="middle" fill="${outColor}" font-size="12.5" font-weight="700">${repaired ? node.isoOutOk : node.isoOutFault}</text>
-          <line x1="654" y1="174" x2="654" y2="198" stroke="#94a3b8" stroke-width="1.5" />
-          <path d="M642 198 L642 208 L666 208 L666 198" fill="none" stroke="#94a3b8" stroke-width="1.5" />
-          <text x="654" y="222" text-anchor="middle" fill="#94a3b8" font-size="9.5">${node.isoTank}</text>
+          <text x="647" y="328" text-anchor="middle" fill="${repaired ? '#86efac' : '#fca5a5'}" font-size="12" font-weight="700">${repaired ? node.isoOutOk : node.isoOutFault}</text>
         </svg>
       `;
     }
