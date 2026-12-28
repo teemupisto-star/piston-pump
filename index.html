@@ -32,7 +32,7 @@
       line-height: 1.5;
       padding: 20px 14px 48px;
     }
-    .container { max-width: 1060px; margin: 0 auto; }
+    .container { max-width: 1080px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -92,6 +92,16 @@
     }
     .poka-box strong { color: #fde047; }
 
+    .trap-box {
+      margin: 14px 0; padding: 12px 14px;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px dashed #ef4444;
+      border-radius: 10px;
+    }
+    .trap-box-title {
+      font-size: 0.85rem; font-weight: 700; color: #fca5a5; margin-bottom: 8px;
+    }
+
     .diagram-box {
       margin: 14px 0; padding: 12px; background: #0b1220;
       border: 1px solid var(--border); border-radius: 10px; overflow-x: auto;
@@ -127,8 +137,8 @@
       border: 1px solid var(--border); border-radius: 10px;
     }
     label { display: block; font-size: 0.9rem; margin-bottom: 6px; font-weight: 600; }
-    input[type="text"], input[type="number"], input[type="range"] { width: 100%; }
-    input[type="text"], input[type="number"] {
+    input[type="text"], input[type="number"], input[type="range"], select { width: 100%; }
+    input[type="text"], input[type="number"], select {
       padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--bg); color: var(--text); font-size: 0.95rem;
     }
@@ -138,11 +148,12 @@
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .btn {
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-      padding: 10px 16px; border-radius: 9px; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+      padding: 10px 16px; border-radius: 9px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
     }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn.success { background: var(--ok); border-color: var(--ok); color: #052e16; }
+    .btn.danger { background: rgba(239,68,68,0.16); border-color: #ef4444; color: #fecaca; }
 
     .status-msg { margin-top: 12px; padding: 11px 13px; border-radius: 9px; font-size: 0.9rem; border: 1px solid transparent; }
     .status-msg.ok { background: var(--ok-bg); border-color: var(--ok); color: #bbf7d0; }
@@ -171,6 +182,15 @@
       text-align: center; color: #fde68a; border: 1px solid var(--border);
     }
 
+    .cost-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .cost-card h2 { margin: 0 0 8px; font-size: 1.08rem; }
+
     .certificate {
       border: 2px solid var(--ok); background: var(--ok-bg);
       border-radius: var(--radius); padding: 20px; text-align: center;
@@ -178,6 +198,10 @@
     .cert-student {
       font-size: 1.15rem; font-weight: 700; margin: 10px 0 12px; padding: 10px 14px;
       border-radius: 8px; background: rgba(15,23,42,0.35); border: 1px solid rgba(34,197,94,0.45);
+    }
+    .cert-meta {
+      text-align: left; font-size: 0.9rem; background: rgba(15,23,42,0.3);
+      padding: 12px 14px; border-radius: 8px; margin: 12px 0;
     }
 
     footer {
@@ -190,11 +214,61 @@
       .stepper { grid-template-columns: repeat(2, 1fr); }
       .iso-grid { grid-template-columns: 1fr; }
     }
+
+    .excavator-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .excavator-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .excavator-header h2 { margin: 0; font-size: 1.05rem; }
+    .exc-hint { font-size: 0.82rem; color: var(--muted); }
+    .exc-svg-wrap {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      overflow-x: auto;
+    }
+    .exc-zone { cursor: pointer; transition: opacity 0.15s ease; }
+    .exc-zone:hover { opacity: 0.88; }
+    .exc-info-bar {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: #e0f2fe;
+    }
+    .field-tip {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid #38bdf8;
+      font-size: 0.88rem;
+      color: #e0f2fe;
+    }
+    .field-tip strong { color: #7dd3fc; }
+    @media print {
+      .excavator-card, .field-tip { display: none !important; }
+    }
+
     @media print {
       body { background: #fff; color: #000; }
-      .lang-switch, .btn-row, .stepper, .diagram-tabs { display: none !important; }
-      .card { border-color: #999; background: #fff; color: #000; }
-      .cert-student { background: #f1f5f9; border-color: #16a34a; color: #000; }
+      .lang-switch, .btn-row, .stepper, .diagram-tabs, .trap-box { display: none !important; }
+      .card, .cost-card { border-color: #999; background: #fff; color: #000; }
+      .cert-student, .cert-meta { background: #f1f5f9; border: 1px solid #16a34a; color: #000; }
       .certificate h2 { color: #15803d !important; }
     }
   </style>
@@ -213,6 +287,7 @@
     </header>
 
     <div class="stepper" id="stepper"></div>
+    <div id="excavator-container"></div>
 
     <div class="grid-main">
       <div id="node-container"></div>
@@ -227,6 +302,13 @@
           <div class="metric"><span id="lbl-qcurrent"></span><span class="metric-val" id="val-qcurrent">200 L/min</span></div>
           <div class="metric"><span id="lbl-pcurrent"></span><span class="metric-val bad" id="val-pcurrent">117.6 kW (+17.6 kW)</span></div>
           <div class="formula">P_hyd = (p × Q_total) / (600 × η_t)</div>
+        </div>
+
+        <div class="cost-card">
+          <h2 id="cost-title"></h2>
+          <div class="metric"><span id="lbl-cost-eur"></span><span class="metric-val good" id="val-cost-eur">0 €</span></div>
+          <div class="metric"><span id="lbl-cost-hrs"></span><span class="metric-val good" id="val-cost-hrs">0 h</span></div>
+          <div class="metric"><span id="lbl-cost-count"></span><span class="metric-val" id="val-cost-count">0</span></div>
         </div>
 
         <div class="card">
@@ -252,7 +334,7 @@
     const I18N = {
       fi: {
         title: "Piston Pump – Kaksoispumpun Toimintaketju",
-        subtitle: "Ristiinsäädön vianhaku, öljyn kunto (ISO 4406) ja Poka-Yoke-varmistus",
+        subtitle: "Ristiinsäädön vianhaku, öljyn kunto (ISO 4406), kustannusvaikutus ja Poka-Yoke-varmistus",
         telemetryTitle: "Tehotase ja mittaustiedot",
         lblPmax: "Moottorin maksimiteho (P_max)",
         lblEta: "Kokonaishyötysuhde (η_t)",
@@ -260,6 +342,11 @@
         lblQallowed: "Sallittu tuotto (Q_sallittu)",
         lblQcurrent: "Aktiivinen kokonaistuotto (Q_kok)",
         lblPcurrent: "Laskettu tehontarve (P_hyd)",
+        costTitle: "Työn ja osien kustannusvaikutus",
+        lblCostEur: "Turhat osat & työ (€)",
+        lblCostHrs: "Turha seisokkiaika (h)",
+        lblCostCount: "Väärät toimenpiteet (kpl)",
+        trapTitle: "Houkuttelevat väärät toimenpiteet (varokaa turhia kustannuksia):",
         logTitle: "Tarkastusloki",
         logEmpty: "Ei vielä suoritettuja mittauksia.",
         btnReset: "Aloita alusta",
@@ -281,22 +368,43 @@
             poka: "Estä mittaus kylmällä öljyllä (< 50 °C) ja varmista suodatus: 80–90 % vioista johtuu epäpuhtauksista.",
             tabVisc: "Viskositeetti (log-asteikko)",
             tabIso4406: "Öljyn puhtaus (ISO 4406)",
-            viscTitle: "Pelkistetty viskositeetti–lämpötiladiagrammi (lähde: Bosch Rexroth, Selection diagram)",
+            tabCav: "Kavitaatio & valekavitaatio",
+            cavTitle: "Kavitaatio vs. valekavitaatio (ilman imeytyminen)",
+            cavTrueTitle: "Oikea kavitaatio (alipaine → höyrykuplat)",
+            cavTrueBody: "Imupuolella paine laskee alle öljyn höyrynpaineen (esim. tukkeutunut imusuodatin, kylmä jäykkä öljy tai liian korkea kierrosluku). Öljy kiehuu ja höyrykuplat romahtavat painepuolella rajusti → terävä metallinen naputus/särinä, mikroiskut syövät metallipintoja.",
+            cavPseudoTitle: "Valekavitaatio / ilmastuminen (ilma öljyssä)",
+            cavPseudoBody: "Järjestelmään pääsee vapaata ilmaa (esim. vuotava imuliitos, akselitiiviste, matala öljytaso tai paluuöljy pinnan yläpuolella vaahtoamassa). Ilmakuplat puristuvat kokoon paineessa → pehmeämpi ”kurnutus”/humina, vaahtoava öljy, hitaat ja nykivät työliikkeet.",
+            cavCompareTitle: "Miten erotat kentällä?",
+            cavCompareBody: "1) Kuuntele ääni: kavitaatio on terävä ”kivien rahina”, valekavitaatio pehmeämpi ”murina/humina”. 2) Tarkista säiliö (lamppu pinnan alla): vaahtoaminen ja pienet ilmakuplat viittaavat valekavitaatioon. 3) Tarkista imuvastus / lämpötila: kylmä VG 32 tai tukkeutunut imusuodatin viittaa oikeaan kavitaatioon.",
+            cavTip: "Poka-Yoke: molemmat vaurioittavat aksiaalimäntäpumpun ja aiheuttavat epävakaan ristiinsäädön — varmista imupuolen tiiveys ja öljyn lämpötila ennen pumpun purkamista!",
+
+            viscTitle: "Pelkistetty viskositeetti–lämpötiladiagrammi",
             viscCaption: "Huomaa logaritmiasteikko: VG 32 saavuttaa kavitaatiorajan n. −13 °C:ssa; EN 590 kesälaatu on vain 6 mm²/s @ 40 °C.",
             isoStatTitle: "Miksi öljyn puhtaus ratkaisee?",
-            isoStatBody: "80 % öljyvoideltujen koneiden virhetoiminnoista – ja hydrauliikassa Neste Oilin mukaan jopa 90 % vioista – johtuu epäpuhtauksista.",
+            isoStatBody: "80–90 % hydrauliikan ja öljyvoideltujen koneiden virhetoiminnoista johtuu öljyssä olevista epäpuhtauksista.",
             isoWearTitle: "Kuluminen & hiukkaskoot",
             isoWearBody: "2–5 µm hiukkaset jäävät kiinni venttiili- ja laakerivälyksiin aiheuttaen hioutumista. Vesi kiihdyttää kemiallista kulumista ja ruostumista.",
             isoStdTitle: "ISO 4406/1999 viitekoot",
             isoStdBody: "4 µm / 6 µm / 14 µm (esim. 19/17/14 ≈ 450 000 / 120 000 / 14 000 hiukkasta). Vertailu: bakteeri 2 µm, punasolu 8 µm, hius 70 µm.",
-            isoFieldTitle: "Kenttäesimerkki (UCC Laser CM, 28.05.2018)",
-            isoFieldBody: "Ajopiiri (Test 088): ISO 19/16/10  |  Työpiiri (Test 089): ISO 18/15/12",
+            isoFieldTitle: "Kenttäesimerkki (ajopiiri / työpiiri)",
+            isoFieldBody: "Ajopiiri: ISO 19/16/10  |  Työpiiri: ISO 18/15/12",
+            isoBioTitle: "Vesi, pintaheijastus & bakteerihyytelö",
+            isoBioBody: "Vesikupla erottuu säiliössä vasta, kun lampun työntää öljypinnan alle (pintaheijastus jää pois). Kylmässä vesi jäätyy ja bakteerit elävät vesifaasissa syöden öljyn/bioöljyn rajapintaa → suodattimia tukkiva hyytelö.",
+            subLightLabel: "Tarkistus tehty lampulla pinnan alta (pintaheijastus pois) / pohjaproppu",
             isoPrevent: "Suojaus: huohotinsuodatin kunnossa, huuhtelu ennen käyttöönottoa, männänvarsien pyyhkijöiden tarkistus, liitosten suojaus ja täyttö suodattimen läpi.",
             tempLabel: "Hydrauliöljyn lämpötila (°C):",
             levelLabel: "Öljytaso tarkistettu ja suodattimet/huohotin OK",
+            whyTempLabel: "Miksi kylmä öljy (< 50 °C) vääristää ristiinsäätötestiä?",
+            whyTempOpts: [
+              { val: "", text: "— Valitse perustelu —" },
+              { val: "visc", text: "Korkea viskositeetti hidastaa ohjauslinjaa ja nostaa painehäviöitä" },
+              { val: "elec", text: "Kylmä öljy nostaa akun napajännitettä" },
+              { val: "none", text: "Ei vaikuta mittaukseen millään tavalla" }
+            ],
             errTemp: "Lämpötila ei ole alueella 50–60 °C. Säädä öljy optimaaliselle viskositeettialueelle.",
             errLevel: "Kuittaa öljytason ja suodatuksen tarkistus (Poka-Yoke-vaatimus).",
-            okMsg: "Mittausolosuhteet kunnossa (50–60 °C, viskositeetti ja puhtaus tarkistettu)."
+            errWhy: "Valitse oikea perustelu viskositeetin vaikutukselle ristiinsäätötestissä.",
+            okMsg: "Mittausolosuhteet kunnossa (50–60 °C, viskositeetin vaikutus ymmärretty ja puhtaus tarkistettu)."
           },
           {
             id: "N02",
@@ -304,9 +412,13 @@
             title: "Solmu 02: Tehonlähde",
             interface: "Vauhtipyörä / kytkin",
             desc: "Testaa moottorin kierrosluku (n) kuormattomana ja kevyellä kuormalla (150 bar yhdessä piirissä).",
-            poka: "Älä ruuvaa tehonsäätöjousta ennen kuin moottorin peruskunto on todistettu.",
+            poka: "Älä ruuvaa tehonsäätöjousta tai vaihda polttoaineosia ennen kuin moottorin peruskunto on todistettu.",
             optOk: "Kierrokset pysyvät vakaina 150 bar kuormalla (sakkaa vain yhteiskuormalla)",
             optFault: "Moottori hyytyy ja savuttaa jo kevyellä 150 bar kuormalla",
+            traps: [
+              { id: "inj", label: "Vaihda ruiskutussuuttimet ja siirtopumppu (+1 850 €, +6 h)", cost: 1850, hrs: 6, msg: "Turha työ (+1 850 €, +6 h)! Moottori kesti 150 bar kuorman ongelmitta – vika ei ole polttoaineensaannissa." }
+            ],
+            bioFuelTip: "Kenttävinkki (biodiesel / EN 590): Biopolttoaine on hygroskooppista. Vesi + pakkanen + bakteerihyytelö tukkivat polttoainesuodattimen ja aiheuttavat vakavia käyntihäiriöitä – tarkista vedenerotin ennen pumppujen purkamista!",
             okMsg: "Moottori ja akselikytkentä kunnossa. Vika on ylikuormituksessa, ei polttoaineensaannissa.",
             errMsg: "Ohjaa vianhaku dieselmoottorin polttoainejärjestelmään, suodattimiin ja ahtimeen."
           },
@@ -320,6 +432,9 @@
             mainLabel: "Pääpaine p1 = p2 (bar)",
             sigLabel: "Säätimelle saapuva ristiinsäätöpaine (bar)",
             delayLabel: "Ei havaittavaa viivettä paineen nousussa",
+            traps: [
+              { id: "reg", label: "Vaihda koko ristiinsäätölohko mittaamatta (+2 400 €, +8 h)", cost: 2400, hrs: 8, msg: "Turha osanvaihto (+2 400 €, +8 h)! Mittaa ensin signaalilinja mittausnipasta M ennen kalliiden lohkojen vaihtoa." }
+            ],
             errMsg: "Paine-ero yli 10 bar tai viive: vika on ohjauslinjan tukoksessa, vuodossa tai suodattimessa.",
             okMsg: "Signaalilinja OK (300 bar saapuu säätimelle viiveettä). Vika on rajattu säätölohkon muunnokseen."
           },
@@ -329,7 +444,7 @@
             title: "Solmu 04: Muunnos (kara ja vinolevy)",
             interface: "Säätökara / vaimennuskuristin / vinolevy",
             desc: "Suorita ristiinkuormitustestit A–C ja vertaa tervettä P2→P1 -kanavaa sekä vikaantunutta P1→P2 -kanavaa (ISO 1219 / Akaan vaakunan muuriankkuri 90° kierrettynä).",
-            poka: "Estä koko pumpun vaihto: kuormita P1 ja P2 erikseen ja ristiin vian paikantamiseksi.",
+            poka: "Estä koko pumpun vaihto: kuormita P1 ja P2 erikseen ja ristiin sekä tunnista juurisyy ennen huoltoa.",
             tabBlock: "Lohkokaavio",
             tabIso: "ISO 1219",
             svgTitle: "Pelkistetty rajapintakaavio: erilliset ristiinsäätökanavat",
@@ -364,9 +479,20 @@
               { id: "B", label: "Testi B: Vain P2 = 300 bar", result: "Q1 pienenee normaalisti." },
               { id: "C", label: "Testi C: P1 + P2 = 300 bar", result: "Q_kok jää 200 L/min (117,6 kW -> +17,6 kW ylikuorma)!" }
             ],
+            diagLabel: "Diagnoosi: kumpi aiheuttaa P2:n hitaan ja takertelevan vasteen?",
+            diagOpts: [
+              { val: "", text: "— Valitse juurisyy ennen huoltoa —" },
+              { val: "clog", text: "P2-vaimennuskuristimen tukos / takerteleva kara (signaaliviive)" },
+              { val: "leak", text: "Suuri sisäinen ohivuoto pumpussa P1" }
+            ],
+            errDiag: "Väärä diagnoosi. P1:n ohivuoto pudottaisi pääpainetta p1, ei hidastaisi pelkästään P2:n säätimen vastetta.",
+            traps: [
+              { id: "pump", label: "Vaihda koko kaksoispumppu (+6 800 €, +12 h)", cost: 6800, hrs: 12, msg: "Valtava turha kulu (+6 800 €, +12 h)! Vika oli vain P2-säätimen tukkeutuneessa vaimennuskuristimessa." },
+              { id: "spring", label: "Kiristä tehonsäätöjousta (+450 €, +2 h)", cost: 450, hrs: 2, msg: "Väärä korjaus (+450 €, +2 h)! Jousen kiristäminen vain peittää vian ja pahentaa moottorin ylikuormitusta." }
+            ],
             runBtn: "Aja testi",
             doneBtn: "Tehty",
-            repairRequiredMsg: "Kaikki kolme testiä tehty! Juurisyy: pumpun 2 ristiinsäätömäntä tai vaimennuskuristin takertelee.",
+            repairRequiredMsg: "Kaikki kolme testiä tehty! Valitse nyt oikea juurisyy ja suorita kohdennettu huolto.",
             repairedMsg: "P2-vaimennuskuristin puhdistettu ja kara huollettu. Tuotto palautui tasolle 168 L/min (98,8 kW)."
           },
           {
@@ -374,24 +500,51 @@
             short: "05 Varmistus",
             title: "Solmu 05: Varmistus ja luovutus",
             interface: "Päälinja / käyttöakseli",
-            desc: "Varmista yhteiskuormituksella (p1 = p2 = 300 bar), että sekä virtaus että kierrosluku pysyvät sallituissa rajoissa, ja kirjaa suorittajan nimi todistukseen.",
-            poka: "Kuittaus vaatii opiskelijan nimen, virtauslukeman (≤ 170 L/min) ja vakaan kierrosluvun samassa mittauksessa.",
+            desc: "Varmista yhteiskuormituksella (p1 = p2 = 300 bar), että sekä virtaus että kierrosluku pysyvät sallituissa rajoissa, kirjaa suorittajan nimi ja jatkotoimenpide todistukseen.",
+            poka: "Kuittaus vaatii opiskelijan nimen, virtauslukeman (≤ 170 L/min), vakaan kierrosluvun ja jälkiseurantatoimenpiteen.",
             studentNameLabel: "Opiskelijan nimi (todistukseen):",
             studentPlaceholder: "Etunimi Sukunimi",
             errName: "Kirjoita opiskelijan nimi ennen todistuksen vahvistamista (Poka-Yoke-vaatimus).",
             flowLabel: "Mitattu kokonaistuotto Q_kok (L/min):",
             rpmCheckLabel: "Moottorin kierrosluku pysyy vakaana ilman sakkaamista",
+            followUpLabel: "Jälkiseuranta / ensimmäinen tarkistus seuraavassa huollossa:",
+            followUpOpts: [
+              { val: "", text: "— Valitse työmääräyksen jatkotoimi —" },
+              { val: "iso", text: "Öljynäyte (ISO 4406), suodatinpanosten vaihto ja huohottimen tarkistus" },
+              { val: "skip", text: "Ei tarvetta seurannalle, ajetaan vikaan asti" }
+            ],
+            errFollowUp: "Valitse asianmukainen jälkiseurantatoimenpide työmääräykseen.",
             errMsg: "Arvot eivät täytä nollavirhevaatimusta. Palaa solmuun 04 ja tarkista säädin.",
             certTitle: "Nollavirhetodistus – Piston Pump",
             certStudentLabel: "Suorittaja:",
+            certFollowLabel: "Työmääräyksen jatkotoimi:",
+            certCostLabel: "Turhat osat & työ:",
+            certZeroMsg: "0 € (0 h) – Puhdas nollavirhesuoritus ilman turhia osanvaihtoja!",
             certBody: "Kaivinkoneen kaksoispumpun ristiinsäädön toimintaketju (solmut 01–05) suoritettu hyväksytysti. Tehotase pysyy alle 100 kW rajan (168 L/min / 98,8 kW)."
           }
         ],
-        copyright: "© 2026 Teemu Pisto – Sallittu opetuskäyttöön (ei kaupalliseen uudelleenmyyntiin). Lähteet: Bosch Rexroth (Selection diagram), ISO 4406."
+        excTitle: "Kaivinkone – Rajapintakartta ja live-tila",
+        excHint: "Klikkaa koneen osaa nähdäksesi sen roolin ja tämänhetkisen tilan.",
+        excZones: {
+          tank: "Hydrauliöljy- ja polttoainesäiliö: {temp} °C. Pintaheijastuksen vuoksi lampun on oltava pinnan alla vesikuplien havaitsemiseksi (bioöljy/biodiesel → bakteerihyytelö!).",
+          engine: "Dieselmoottori (100 kW): {status}. Biopolttoaineen (FAME) vesi ja mikrobilima tukkivat suodattimen ja aiheuttavat vakavia käyntihäiriöitä kylmässä.",
+          pump: "Kaksoispumppu & mittausnippa M (Solmu 03–04): aktiivinen tuotto {flow} L/min ({power} kW). Kuuntele myös kavitaatio (terävä rahina) vs. valekavitaatio (vaahto/humina).",
+          boom: "Työliikkeet (P1/P2): {boomStatus}"
+        },
+        excBoomIdle: "Normaali esikatselu. Testaa A–C Solmussa 04 nähdäksesi ristiinsäädön vasteen.",
+        excBoomTestA: "Testi A (vain P1 = 300 bar): P2-liike (kaivu) hidastuu ja takertelee!",
+        excBoomTestB: "Testi B (vain P2 = 300 bar): P1-liike (puomi) pienenee normaalisti.",
+        excBoomTestC: "Testi C (P1 + P2 = 300 bar): yhteiskuorman ylikuorma (117,6 kW)!",
+        excBoomOk: "Molemmat työpiirit tasapainossa (168 L/min / 98,8 kW).",
+        excEngPending: "kierrosluku tarkistetaan Solmussa 02",
+        excEngOk: "kierrosluku vakaa 150 bar kuormalla",
+        excEngFault: "hyytyy/savuttaa – tarkista polttoaineen vedenerotin ja suodatin!",
+        excCostIdle: "Kone edelleen seisokissa ({eur} € turhaa työtä kirjattu).",
+        copyright: "© 2026 Teemu Pisto – Sallittu opetuskäyttöön (ei kaupalliseen uudelleenmyyntiin)."
       },
       en: {
         title: "Piston Pump – Dual-Pump Action Chain",
-        subtitle: "Cross-Sensing Troubleshooting, Oil Cleanliness (ISO 4406) & Poka-Yoke Verification",
+        subtitle: "Cross-Sensing Troubleshooting, Oil Cleanliness (ISO 4406), Cost Impact & Poka-Yoke Verification",
         telemetryTitle: "Power Balance & Telemetry",
         lblPmax: "Max Engine Power (P_max)",
         lblEta: "Total Efficiency (η_t)",
@@ -399,6 +552,11 @@
         lblQallowed: "Allowed Flow (Q_allowed)",
         lblQcurrent: "Active Total Flow (Q_total)",
         lblPcurrent: "Calculated Power (P_hyd)",
+        costTitle: "Labor & Parts Cost Impact",
+        lblCostEur: "Wasted Parts & Labor (€)",
+        lblCostHrs: "Wasted Downtime (h)",
+        lblCostCount: "Wrong Actions (count)",
+        trapTitle: "Tempting wrong actions (avoid unnecessary cost):",
         logTitle: "Inspection Log",
         logEmpty: "No measurements recorded yet.",
         btnReset: "Reset Simulator",
@@ -420,22 +578,43 @@
             poka: "Block measurement with cold oil (< 50 °C) and verify filtration: 80–90% of failures stem from contamination.",
             tabVisc: "Viscosity (log scale)",
             tabIso4406: "Oil Cleanliness (ISO 4406)",
-            viscTitle: "Simplified Viscosity–Temperature Diagram (source: Bosch Rexroth Selection diagram)",
+            tabCav: "Cavitation & Pseudo-Cavitation",
+            cavTitle: "Cavitation vs. Pseudo-Cavitation (Aeration)",
+            cavTrueTitle: "True Cavitation (Low Pressure → Vapor Bubbles)",
+            cavTrueBody: "Inlet pressure drops below the oil's vapor pressure (e.g., clogged suction strainer, cold viscous oil, or excessive RPM). Vapor bubbles form and violently implode on the pressure side → sharp metallic rattling/crackling that erodes metal surfaces.",
+            cavPseudoTitle: "Pseudo-Cavitation / Aeration (Air in Oil)",
+            cavPseudoBody: "Free air enters the system (e.g., leaking suction fitting, shaft seal, low oil level, or return line splashing above oil level). Air bubbles compress under pressure → softer growling/humming, foaming oil, spongy and jerky actuator response.",
+            cavCompareTitle: "How to tell them apart in the field",
+            cavCompareBody: "1) Listen: true cavitation sounds like sharp gravel/marbles; aeration sounds like a softer growl/hum. 2) Check the tank (submerged lamp): foam and fine air bubbles point to pseudo-cavitation. 3) Check inlet restriction / temp: cold VG 32 or clogged suction filter points to true cavitation.",
+            cavTip: "Poka-Yoke: both damage axial-piston pumps and destabilize cross-sensing — verify suction integrity and oil temperature before disassembling the pump!",
+
+            viscTitle: "Simplified Viscosity–Temperature Diagram",
             viscCaption: "Note the log scale: VG 32 hits cavitation risk around −13 °C; EN 590 summer diesel is only 6 mm²/s @ 40 °C.",
             isoStatTitle: "Why oil cleanliness matters",
-            isoStatBody: "80% of failures in oil-lubricated machines – and up to 90% in hydraulics (Neste Oil note) – are caused by contaminants.",
+            isoStatBody: "80–90% of failures in hydraulic and oil-lubricated machines are caused by contaminants.",
             isoWearTitle: "Wear & particle sizes",
             isoWearBody: "2–5 µm particles get trapped in valve and bearing clearances causing abrasion. Water accelerates chemical wear and rust.",
             isoStdTitle: "ISO 4406/1999 reference sizes",
             isoStdBody: "4 µm / 6 µm / 14 µm (e.g., 19/17/14 ≈ 450k / 120k / 14k particles). Reference: bacteria 2 µm, red blood cell 8 µm, hair 70 µm.",
-            isoFieldTitle: "Field example (UCC Laser CM, 28 May 2018)",
-            isoFieldBody: "Drive circuit (Test 088): ISO 19/16/10  |  Work circuit (Test 089): ISO 18/15/12",
+            isoFieldTitle: "Field example (drive / work circuit)",
+            isoFieldBody: "Drive circuit: ISO 19/16/10  |  Work circuit: ISO 18/15/12",
+            isoBioTitle: "Water, Surface Reflection & Microbial Gel",
+            isoBioBody: "Water droplets only show up when the lamp is placed below the oil surface (no reflection). In cold weather water freezes, and bacteria live in the water phase feeding on the oil/bio-oil interface → filter-clogging gel.",
+            subLightLabel: "Checked with submerged lamp (no surface glare) / drain plug",
             isoPrevent: "Prevention: healthy breather filter, flushing before startup, wiper seal inspection, cap open ports, filter-fill new oil.",
             tempLabel: "Hydraulic oil temperature (°C):",
             levelLabel: "Oil level checked and filters/breather OK",
+            whyTempLabel: "Why does cold oil (< 50 °C) distort the cross-sensing test?",
+            whyTempOpts: [
+              { val: "", text: "— Select reasoning —" },
+              { val: "visc", text: "High viscosity slows the pilot line and increases pressure losses" },
+              { val: "elec", text: "Cold oil raises battery terminal voltage" },
+              { val: "none", text: "It has no effect on the measurement" }
+            ],
             errTemp: "Temperature is outside 50–60 °C. Adjust oil into optimal viscosity range.",
             errLevel: "Confirm the oil level and filtration check (Poka-Yoke requirement).",
-            okMsg: "Baseline conditions verified (50–60 °C, viscosity and cleanliness checked)."
+            errWhy: "Select the correct explanation for viscosity effect.",
+            okMsg: "Baseline conditions verified (50–60 °C, viscosity impact understood and cleanliness checked)."
           },
           {
             id: "N02",
@@ -443,9 +622,13 @@
             title: "Node 02: Power Source",
             interface: "Flywheel / coupling",
             desc: "Check engine speed (n) at no load and under light load (150 bar in a single circuit).",
-            poka: "Do not adjust the power control spring before verifying basic engine health.",
+            poka: "Do not adjust the power control spring or replace fuel parts before verifying basic engine health.",
             optOk: "RPM stays stable at 150 bar load (stalls only under combined heavy load)",
             optFault: "Engine bogs down and smokes even at light 150 bar load",
+            traps: [
+              { id: "inj", label: "Replace fuel injectors & lift pump (+€1,850, +6 h)", cost: 1850, hrs: 6, msg: "Unnecessary work (+€1,850, +6 h)! The engine handled 150 bar cleanly – fuel delivery is not the fault." }
+            ],
+            bioFuelTip: "Field tip (biodiesel / EN 590): Biofuel is hygroscopic. Water + freezing + microbial gel clog fuel filters and cause severe running faults – check the water separator before touching the pumps!",
             okMsg: "Engine and coupling healthy. The fault is mechanical overload, not fuel starvation.",
             errMsg: "Divert troubleshooting to diesel fuel supply, filters, and turbocharger."
           },
@@ -459,6 +642,9 @@
             mainLabel: "Main pressure p1 = p2 (bar)",
             sigLabel: "Cross-sensing pressure at regulator (bar)",
             delayLabel: "No noticeable delay in pressure rise",
+            traps: [
+              { id: "reg", label: "Replace regulator block without measuring (+€2,400, +8 h)", cost: 2400, hrs: 8, msg: "Unnecessary replacement (+€2,400, +8 h)! Always measure test port M before swapping expensive blocks." }
+            ],
             errMsg: "Pressure delta > 10 bar or delay: fault is blockage, leak, or clogged pilot filter.",
             okMsg: "Signal line OK (300 bar arrives without delay). Fault isolated to regulator conversion block."
           },
@@ -468,7 +654,7 @@
             title: "Node 04: Conversion (Spool & Swashplate)",
             interface: "Control spool / damping orifice / swashplate",
             desc: "Run cross-load tests A–C and compare the healthy P2→P1 channel against the faulty P1→P2 channel (ISO 1219 curved restriction symbol).",
-            poka: "Block full pump replacement: load P1 and P2 individually and together to isolate the fault.",
+            poka: "Block full pump replacement: load P1 and P2 individually and together, and identify root cause before servicing.",
             tabBlock: "Block Diagram",
             tabIso: "ISO 1219",
             svgTitle: "Simplified Interface Diagram: Separate Cross-Sensing Channels",
@@ -503,9 +689,20 @@
               { id: "B", label: "Test B: Only P2 = 300 bar", result: "Q1 decreases normally." },
               { id: "C", label: "Test C: P1 + P2 = 300 bar", result: "Q_total stays at 200 L/min (117.6 kW -> +17.6 kW overload)!" }
             ],
+            diagLabel: "Diagnosis: what causes P2's slow and sticking response?",
+            diagOpts: [
+              { val: "", text: "— Select root cause before servicing —" },
+              { val: "clog", text: "Clogged P2 damping orifice / sticking spool (signal delay)" },
+              { val: "leak", text: "Severe internal leakage in Pump 1" }
+            ],
+            errDiag: "Wrong diagnosis. Pump 1 internal leakage would drop main pressure p1, not solely delay P2's regulator.",
+            traps: [
+              { id: "pump", label: "Replace entire dual pump (+€6,800, +12 h)", cost: 6800, hrs: 12, msg: "Huge wasted cost (+€6,800, +12 h)! The fault was just a clogged damping orifice in P2's regulator." },
+              { id: "spring", label: "Tighten power-control spring (+€450, +2 h)", cost: 450, hrs: 2, msg: "Wrong fix (+€450, +2 h)! Tightening the spring hides the fault and worsens engine overload." }
+            ],
             runBtn: "Run Test",
             doneBtn: "Done",
-            repairRequiredMsg: "All three tests completed! Root cause: Pump 2 cross-sensing piston or damping orifice is sticking.",
+            repairRequiredMsg: "All three tests completed! Now select the correct root cause and perform the targeted service.",
             repairedMsg: "P2 damping orifice cleaned and spool serviced. Flow restored to 168 L/min (98.8 kW)."
           },
           {
@@ -513,20 +710,47 @@
             short: "05 Verify",
             title: "Node 05: Verification & Handover",
             interface: "Main line / drive shaft",
-            desc: "Confirm under combined load (p1 = p2 = 300 bar) that both flow and engine speed stay within limits, and enter the student's name.",
-            poka: "Sign-off requires student name, flow (≤ 170 L/min), and stable RPM in the same run.",
+            desc: "Confirm under combined load (p1 = p2 = 300 bar) that flow and engine speed stay within limits, enter student name, and pick follow-up service.",
+            poka: "Sign-off requires student name, flow (≤ 170 L/min), stable RPM, and a follow-up maintenance action.",
             studentNameLabel: "Student Name (for certificate):",
             studentPlaceholder: "First Last",
             errName: "Enter the student's name before confirming the certificate (Poka-Yoke requirement).",
             flowLabel: "Measured total flow Q_total (L/min):",
             rpmCheckLabel: "Engine RPM stays stable without stalling",
+            followUpLabel: "Follow-up / first check at next service:",
+            followUpOpts: [
+              { val: "", text: "— Select work-order follow-up —" },
+              { val: "iso", text: "Oil sample (ISO 4406), replace filter elements & inspect breather" },
+              { val: "skip", text: "No follow-up needed, run to failure" }
+            ],
+            errFollowUp: "Select an appropriate follow-up action for the work order.",
             errMsg: "Values do not meet zero-defect criteria. Return to Node 04 and re-check the regulator.",
             certTitle: "Zero-Defect Certificate – Piston Pump",
             certStudentLabel: "Completed by:",
+            certFollowLabel: "Work-order follow-up:",
+            certCostLabel: "Wasted parts & labor:",
+            certZeroMsg: "0 € (0 h) – Clean zero-defect run with zero unnecessary replacements!",
             certBody: "Excavator dual-pump cross-sensing action chain (Nodes 01–05) completed successfully. Power balance stays below 100 kW (168 L/min / 98.8 kW)."
           }
         ],
-        copyright: "© 2026 Teemu Pisto – Permitted for educational use (non-commercial redistribution). Sources: Bosch Rexroth (Selection diagram), ISO 4406."
+        excTitle: "Excavator – Interface Map & Live Status",
+        excHint: "Click any component to inspect its interface role and current status.",
+        excZones: {
+          tank: "Hydraulic & fuel tank: {temp} °C. Submerge the light below the surface to eliminate reflection and spot water droplets (bio-oil/biodiesel → microbial gel!).",
+          engine: "Diesel engine (100 kW): {status}. Water & microbial slime in biofuel (FAME) clog filters and cause severe cold-weather running faults.",
+          pump: "Dual pump & test port M (Nodes 03–04): active flow {flow} L/min ({power} kW). Also listen for cavitation (sharp rattle) vs. pseudo-cavitation (foam/hum).",
+          boom: "Work circuits (P1/P2): {boomStatus}"
+        },
+        excBoomIdle: "Normal preview. Run Tests A–C in Node 04 to observe cross-sensing response.",
+        excBoomTestA: "Test A (only P1 = 300 bar): P2 circuit (arm) slows down and sticks!",
+        excBoomTestB: "Test B (only P2 = 300 bar): P1 circuit (boom) reduces flow normally.",
+        excBoomTestC: "Test C (P1 + P2 = 300 bar): combined load overload (117.6 kW)!",
+        excBoomOk: "Both work circuits balanced (168 L/min / 98.8 kW).",
+        excEngPending: "RPM checked in Node 02",
+        excEngOk: "RPM stable at 150 bar load",
+        excEngFault: "bogs/smokes – check fuel water separator & filter!",
+        excCostIdle: "Machine still down ({eur} € wasted work logged).",
+        copyright: "© 2026 Teemu Pisto – Permitted for educational use (non-commercial redistribution)."
       }
     };
 
@@ -538,17 +762,25 @@
       completed: [false, false, false, false, false],
       oilTemp: 55,
       oilLevelOk: false,
+      subLightOk: false,
+      excZone: "tank",
+      whyTemp: "",
       n02Choice: null,
       mainP: 300,
       sigP: 300,
       noDelay: false,
       testsDone: { A: false, B: false, C: false },
+      diagChoice: "",
       repaired: false,
       studentName: "",
       verifyFlow: 168,
       verifyRpmOk: false,
+      followUpChoice: "",
       finished: false,
       activeFlow: 200,
+      wastedCost: 0,
+      wastedHrs: 0,
+      trapCount: 0,
       feedback: null,
       logs: []
     };
@@ -569,21 +801,37 @@
     function resetSimulator() {
       const lang = state.lang;
       state = { lang, currentIdx:0, n01Tab:"visc", diagramTab:"block", completed:[false,false,false,false,false],
-        oilTemp:55, oilLevelOk:false, n02Choice:null, mainP:300, sigP:300, noDelay:false,
-        testsDone:{A:false,B:false,C:false}, repaired:false, studentName:"", verifyFlow:168,
-        verifyRpmOk:false, finished:false, activeFlow:200, feedback:null, logs:[] };
+        oilTemp:55, oilLevelOk:false, subLightOk:false, excZone:"tank", whyTemp:"", n02Choice:null, mainP:300, sigP:300, noDelay:false,
+        testsDone:{A:false,B:false,C:false}, diagChoice:"", repaired:false, studentName:"", verifyFlow:168,
+        verifyRpmOk:false, followUpChoice:"", finished:false, activeFlow:200,
+        wastedCost:0, wastedHrs:0, trapCount:0, feedback:null, logs:[] };
       render();
     }
     function goNext() { if (state.currentIdx < 4 && state.completed[state.currentIdx]) { state.currentIdx++; state.feedback = null; render(); } }
     function showOrificeInfo() { state.feedback = { type:"info", text:I18N[state.lang].nodes[3].orificeInfo }; render(); }
 
+    function triggerTrap(nodeIdx, trapId) {
+      const node = I18N[state.lang].nodes[nodeIdx];
+      const trap = node.traps.find((t) => t.id === trapId);
+      if (!trap) return;
+      state.wastedCost += trap.cost;
+      state.wastedHrs += trap.hrs;
+      state.trapCount += 1;
+      state.feedback = { type: "err", text: trap.msg };
+      addLog(`TRAP ${node.id}: +${trap.cost} € / +${trap.hrs} h (${trapId})`);
+      render();
+    }
+
     function verifyN01() {
       const t = I18N[state.lang].nodes[0];
       const temp = Number(document.getElementById("n01-temp").value);
       const lvl = document.getElementById("n01-level").checked;
-      state.oilTemp = temp; state.oilLevelOk = lvl;
+      const sub = document.getElementById("n01-sublight") ? document.getElementById("n01-sublight").checked : true;
+      const why = document.getElementById("n01-why").value;
+      state.oilTemp = temp; state.oilLevelOk = lvl; state.subLightOk = sub; state.whyTemp = why;
       if (temp < 50 || temp > 60) state.feedback = { type:"err", text:t.errTemp };
       else if (!lvl) state.feedback = { type:"err", text:t.errLevel };
+      else if (why !== "visc") state.feedback = { type:"err", text:t.errWhy };
       else { state.completed[0] = true; state.feedback = { type:"ok", text:t.okMsg }; addLog(`N01 OK (${temp} °C)`); }
       render();
     }
@@ -612,8 +860,16 @@
       render();
     }
     function performRepair() {
+      const t = I18N[state.lang].nodes[3];
+      const diag = document.getElementById("n04-diag") ? document.getElementById("n04-diag").value : state.diagChoice;
+      state.diagChoice = diag;
+      if (diag !== "clog") {
+        state.feedback = { type:"err", text:t.errDiag };
+        render();
+        return;
+      }
       state.repaired = true; state.activeFlow = 168; state.completed[3] = true;
-      state.feedback = { type:"ok", text:I18N[state.lang].nodes[3].repairedMsg };
+      state.feedback = { type:"ok", text:t.repairedMsg };
       addLog("N04 Repair completed -> Q=168 L/min"); render();
     }
     function verifyN05() {
@@ -621,17 +877,31 @@
       const name = document.getElementById("n05-name").value.trim();
       const flow = Number(document.getElementById("n05-flow").value);
       const rpmOk = document.getElementById("n05-rpm").checked;
-      state.studentName = name; state.verifyFlow = flow; state.verifyRpmOk = rpmOk; state.activeFlow = flow;
+      const fu = document.getElementById("n05-followup").value;
+      state.studentName = name; state.verifyFlow = flow; state.verifyRpmOk = rpmOk; state.followUpChoice = fu; state.activeFlow = flow;
       const p = calcPower(PARAMETERS.testPressureBar, flow);
       if (!name) { state.completed[4] = false; state.finished = false; state.feedback = { type:"err", text:t.errName }; render(); return; }
+      if (fu !== "iso") { state.completed[4] = false; state.finished = false; state.feedback = { type:"err", text:t.errFollowUp }; render(); return; }
       if (flow <= 170 && p <= 100 && rpmOk) {
         state.completed[4] = true; state.finished = true; state.feedback = { type:"ok", text:t.certTitle };
-        addLog(`N05 ZERO-DEFECT (${name}: ${flow} L/min, ${p.toFixed(1)} kW)`);
+        addLog(`N05 ZERO-DEFECT (${name}: ${flow} L/min, ${p.toFixed(1)} kW, Wasted=${state.wastedCost} €)`);
       } else {
         state.completed[4] = false; state.finished = false; state.feedback = { type:"err", text:t.errMsg };
         addLog(`N05 RETRY (${name}: ${flow} L/min, ${p.toFixed(1)} kW)`);
       }
       render();
+    }
+
+    function buildTrapsHtml(nodeIdx, node, dict) {
+      if (!node.traps || !node.traps.length) return "";
+      return `
+        <div class="trap-box">
+          <div class="trap-box-title">${dict.trapTitle}</div>
+          <div class="btn-row" style="margin-top:0;">
+            ${node.traps.map((tr) => `<button type="button" class="btn danger" onclick="triggerTrap(${nodeIdx}, '${tr.id}')">${tr.label}</button>`).join("")}
+          </div>
+        </div>
+      `;
     }
 
     function buildN01Panel(node) {
@@ -673,8 +943,28 @@
           <div class="iso-card"><strong>${node.isoWearTitle}</strong>${node.isoWearBody}</div>
           <div class="iso-card"><strong>${node.isoStdTitle}</strong>${node.isoStdBody}</div>
           <div class="iso-card"><strong>${node.isoFieldTitle}</strong>${node.isoFieldBody}</div>
+          <div class="iso-card" style="grid-column:1 / -1;border-color:#38bdf8;"><strong>${node.isoBioTitle}</strong>${node.isoBioBody}</div>
         </div>
         <div class="iso-ref">${node.isoPrevent}</div>
+      `;
+
+      const cavContent = `
+        <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;color:#e2e8f0;">${node.cavTitle}</div>
+        <div class="iso-grid">
+          <div class="iso-card" style="border-color:#ef4444;">
+            <strong style="color:#fca5a5;">${node.cavTrueTitle}</strong>
+            ${node.cavTrueBody}
+          </div>
+          <div class="iso-card" style="border-color:#eab308;">
+            <strong style="color:#fde047;">${node.cavPseudoTitle}</strong>
+            ${node.cavPseudoBody}
+          </div>
+          <div class="iso-card" style="grid-column:1 / -1;border-color:#38bdf8;">
+            <strong style="color:#7dd3fc;">${node.cavCompareTitle}</strong>
+            ${node.cavCompareBody}
+          </div>
+        </div>
+        <div class="iso-ref">${node.cavTip}</div>
       `;
 
       return `
@@ -682,8 +972,9 @@
           <div class="diagram-tabs" role="tablist">
             <button type="button" class="tab-btn ${state.n01Tab==='visc'?'active':''}" onclick="setN01Tab('visc')">${node.tabVisc}</button>
             <button type="button" class="tab-btn ${state.n01Tab==='iso'?'active':''}" onclick="setN01Tab('iso')">${node.tabIso4406}</button>
+            <button type="button" class="tab-btn ${state.n01Tab==='cav'?'active':''}" onclick="setN01Tab('cav')">${node.tabCav}</button>
           </div>
-          ${state.n01Tab === 'visc' ? viscContent : isoContent}
+          ${state.n01Tab === 'visc' ? viscContent : (state.n01Tab === 'iso' ? isoContent : cavContent)}
         </div>
       `;
     }
@@ -706,7 +997,6 @@
             </marker>
           </defs>
 
-          <!-- Top Channel: P2 -> P1 (Healthy) -->
           <text x="12" y="20" fill="#86efac" font-size="10.5" font-weight="700">${node.isoRegP1}</text>
           <rect x="12" y="28" width="112" height="58" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.5" />
           <text x="68" y="53" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgMainP2}</text>
@@ -730,10 +1020,8 @@
           <text x="584" y="53" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgSwash1}</text>
           <text x="584" y="72" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="700">84 L/min</text>
 
-          <!-- Divider -->
           <line x1="12" y1="106" x2="638" y2="106" stroke="#334155" stroke-width="1" stroke-dasharray="4 4" />
 
-          <!-- Bottom Channel: P1 -> P2 (Faulty / Interactive) -->
           <text x="12" y="128" fill="${isFault ? '#fca5a5' : (repaired ? '#86efac' : '#fdba74')}" font-size="10.5" font-weight="700">${node.isoRegP2}</text>
           <rect x="12" y="156" width="112" height="58" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
           <text x="68" y="181" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgMainP1}</text>
@@ -767,7 +1055,6 @@
           <text x="584" y="181" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${node.svgSwash2}</text>
           <text x="584" y="200" text-anchor="middle" fill="${repaired ? '#86efac' : '#fca5a5'}" font-size="10.5" font-weight="700">${repaired ? '84 L/min' : '116 L/min!'}</text>
 
-          <!-- Summary -->
           <text x="325" y="248" text-anchor="middle" fill="${repaired ? '#86efac' : '#fca5a5'}" font-size="12" font-weight="700">${repaired ? node.isoOutOk : node.isoOutFault}</text>
         </svg>
       `;
@@ -880,6 +1167,89 @@
       `;
     }
 
+    function selectExcZone(zone) {
+      state.excZone = zone;
+      renderExcavator();
+    }
+
+    function renderExcavator() {
+      const dict = I18N[state.lang];
+      const pNow = calcPower(PARAMETERS.testPressureBar, state.activeFlow);
+      const isFaultC = state.testsDone.C && !state.repaired;
+      const isFaultA = state.testsDone.A && !state.repaired;
+      const tankColor = (state.oilTemp >= 50 && state.oilTemp <= 60) ? "#22c55e" : "#eab308";
+      const engColor = state.n02Choice === "ok" ? "#22c55e" : (state.n02Choice === "fault" ? "#ef4444" : "#f97316");
+      const pumpColor = state.repaired ? "#22c55e" : (isFaultC ? "#ef4444" : "#f97316");
+      const boomColor = state.repaired ? "#22c55e" : (isFaultC || isFaultA ? "#ef4444" : "#38bdf8");
+
+      const engStatus = state.n02Choice === "ok" ? dict.excEngOk : (state.n02Choice === "fault" ? dict.excEngFault : dict.excEngPending);
+      let boomStatus = dict.excBoomIdle;
+      if (state.repaired) boomStatus = dict.excBoomOk;
+      else if (state.testsDone.C) boomStatus = dict.excBoomTestC;
+      else if (state.testsDone.A) boomStatus = dict.excBoomTestA;
+      else if (state.testsDone.B) boomStatus = dict.excBoomTestB;
+
+      let infoText = dict.excZones[state.excZone] || dict.excZones.tank;
+      infoText = infoText
+        .replace("{temp}", state.oilTemp)
+        .replace("{status}", engStatus)
+        .replace("{flow}", state.activeFlow)
+        .replace("{power}", pNow.toFixed(1))
+        .replace("{boomStatus}", boomStatus);
+
+      const costNote = state.wastedCost > 0 && !state.repaired
+        ? ` — <strong style="color:#fca5a5;">${dict.excCostIdle.replace("{eur}", state.wastedCost.toLocaleString("fi-FI"))}</strong>`
+        : "";
+
+      document.getElementById("excavator-container").innerHTML = `
+        <div class="excavator-card">
+          <div class="excavator-header">
+            <h2>${dict.excTitle}</h2>
+            <span class="exc-hint">${dict.excHint}</span>
+          </div>
+          <div class="exc-svg-wrap">
+            <svg viewBox="0 0 820 205" width="100%" role="img" aria-label="${dict.excTitle}">
+              <line x1="20" y1="186" x2="800" y2="186" stroke="#334155" stroke-width="2" />
+              <rect x="115" y="146" width="225" height="36" rx="18" fill="#1e293b" stroke="#64748b" stroke-width="3" />
+              <circle cx="138" cy="164" r="10" fill="#475569" />
+              <circle cx="228" cy="164" r="10" fill="#475569" />
+              <circle cx="318" cy="164" r="10" fill="#475569" />
+              <rect x="95" y="88" width="235" height="52" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+              <polygon points="245,88 308,88 322,38 258,38" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+              <polygon points="256,82 302,82 313,44 265,44" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1" />
+
+              <g class="exc-zone" onclick="selectExcZone('tank')">
+                <rect x="108" y="96" width="66" height="36" rx="5" fill="${tankColor}22" stroke="${tankColor}" stroke-width="${state.excZone==='tank'?'3':'1.8'}" />
+                <text x="141" y="113" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700">TANK</text>
+                <text x="141" y="126" text-anchor="middle" fill="${tankColor}" font-size="9.5" font-weight="700">${state.oilTemp} °C</text>
+              </g>
+
+              <g class="exc-zone" onclick="selectExcZone('engine')">
+                <rect x="180" y="96" width="60" height="36" rx="5" fill="${engColor}22" stroke="${engColor}" stroke-width="${state.excZone==='engine'?'3':'1.8'}" />
+                <text x="210" y="113" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700">DIESEL</text>
+                <text x="210" y="126" text-anchor="middle" fill="${engColor}" font-size="8.8">100 kW</text>
+              </g>
+
+              <g class="exc-zone" onclick="selectExcZone('pump')">
+                <rect x="246" y="102" width="70" height="30" rx="5" fill="${pumpColor}22" stroke="${pumpColor}" stroke-width="${state.excZone==='pump'?'3':'1.8'}" />
+                <text x="281" y="116" text-anchor="middle" fill="#f8fafc" font-size="9.2" font-weight="700">P1+P2 / M</text>
+                <text x="281" y="127" text-anchor="middle" fill="${pumpColor}" font-size="8.8">${state.activeFlow} L/m</text>
+              </g>
+
+              <g class="exc-zone" onclick="selectExcZone('boom')">
+                <polygon points="324,102 480,26 495,46 336,120" fill="${boomColor}26" stroke="${boomColor}" stroke-width="${state.excZone==='boom'?'3':'2'}" />
+                <polygon points="484,28 608,96 596,112 474,46" fill="${boomColor}26" stroke="${boomColor}" stroke-width="${state.excZone==='boom'?'3':'2'}" />
+                <path d="M 602 104 L 642 138 L 614 164 L 584 134 Z" fill="#1e293b" stroke="${boomColor}" stroke-width="2" />
+                <line x1="340" y1="90" x2="430" y2="52" stroke="${boomColor}" stroke-width="4" stroke-linecap="round" />
+                <text x="415" y="24" text-anchor="middle" fill="${boomColor}" font-size="10.5" font-weight="700">P1: Boom / P2: Arm</text>
+              </g>
+            </svg>
+          </div>
+          <div class="exc-info-bar">${infoText}${costNote}</div>
+        </div>
+      `;
+    }
+
     function render() {
       const dict = I18N[state.lang];
       document.getElementById("app-title").textContent = dict.title;
@@ -891,9 +1261,14 @@
       document.getElementById("lbl-qallowed").textContent = dict.lblQallowed;
       document.getElementById("lbl-qcurrent").textContent = dict.lblQcurrent;
       document.getElementById("lbl-pcurrent").textContent = dict.lblPcurrent;
+      document.getElementById("cost-title").textContent = dict.costTitle;
+      document.getElementById("lbl-cost-eur").textContent = dict.lblCostEur;
+      document.getElementById("lbl-cost-hrs").textContent = dict.lblCostHrs;
+      document.getElementById("lbl-cost-count").textContent = dict.lblCostCount;
       document.getElementById("log-title").textContent = dict.logTitle;
       document.getElementById("btn-reset").textContent = dict.btnReset;
       document.getElementById("copyright-footer").textContent = dict.copyright;
+      renderExcavator();
 
       const pNow = calcPower(PARAMETERS.testPressureBar, state.activeFlow);
       const diff = pNow - PARAMETERS.maxEnginePowerKw;
@@ -904,6 +1279,15 @@
         ? `${pNow.toFixed(1)} kW (+${diff.toFixed(1)} kW ${dict.overloadText})`
         : `${pNow.toFixed(1)} kW (${dict.withinLimitText})`;
       pEl.className = diff > 0 ? "metric-val bad" : "metric-val good";
+
+      const eurEl = document.getElementById("val-cost-eur");
+      const hrsEl = document.getElementById("val-cost-hrs");
+      const cntEl = document.getElementById("val-cost-count");
+      eurEl.textContent = `${state.wastedCost.toLocaleString('fi-FI')} €`;
+      hrsEl.textContent = `${state.wastedHrs} h`;
+      cntEl.textContent = `${state.trapCount}`;
+      eurEl.className = state.wastedCost > 0 ? "metric-val bad" : "metric-val good";
+      hrsEl.className = state.wastedHrs > 0 ? "metric-val bad" : "metric-val good";
 
       document.getElementById("stepper").innerHTML = dict.nodes.map((n, idx) => {
         const cls = ["step-pill"];
@@ -930,6 +1314,14 @@
               <input type="checkbox" id="n01-level" ${state.oilLevelOk ? "checked" : ""} />
               <span>${node.levelLabel}</span>
             </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="n01-sublight" ${state.subLightOk ? "checked" : ""} />
+              <span>${node.subLightLabel}</span>
+            </label>
+            <label for="n01-why" style="margin-top:12px;">${node.whyTempLabel}</label>
+            <select id="n01-why" onchange="state.whyTemp=this.value">
+              ${node.whyTempOpts.map((o) => `<option value="${o.val}" ${state.whyTemp===o.val?'selected':''}>${o.text}</option>`).join("")}
+            </select>
           </div>
           <div class="btn-row">
             <button type="button" class="btn primary" onclick="verifyN01()">${dict.btnVerify}</button>
@@ -944,6 +1336,8 @@
               <button type="button" class="btn ${state.n02Choice === 'fault' ? 'primary' : ''}" onclick="chooseN02(false)">${node.optFault}</button>
             </div>
           </div>
+          <div class="field-tip"><strong>⚠ </strong>${node.bioFuelTip}</div>
+          ${buildTrapsHtml(1, node, dict)}
           <div class="btn-row">
             <button type="button" class="btn success" onclick="goNext()" ${state.completed[1] ? "" : "disabled"}>${dict.btnNext}</button>
           </div>
@@ -960,6 +1354,7 @@
               <span>${node.delayLabel}</span>
             </label>
           </div>
+          ${buildTrapsHtml(2, node, dict)}
           <div class="btn-row">
             <button type="button" class="btn primary" onclick="verifyN03()">${dict.btnVerify}</button>
             <button type="button" class="btn success" onclick="goNext()" ${state.completed[2] ? "" : "disabled"}>${dict.btnNext}</button>
@@ -979,19 +1374,34 @@
                 </div>
               `;
             }).join("")}
+            ${allTests && !state.repaired ? `
+              <label for="n04-diag" style="margin-top:12px;">${node.diagLabel}</label>
+              <select id="n04-diag" onchange="state.diagChoice=this.value">
+                ${node.diagOpts.map((o) => `<option value="${o.val}" ${state.diagChoice===o.val?'selected':''}>${o.text}</option>`).join("")}
+              </select>
+            ` : ''}
           </div>
+          ${buildTrapsHtml(3, node, dict)}
           <div class="btn-row">
             <button type="button" class="btn primary" onclick="performRepair()" ${allTests && !state.repaired ? "" : "disabled"}>${dict.btnRepair}</button>
             <button type="button" class="btn success" onclick="goNext()" ${state.completed[3] ? "" : "disabled"}>${dict.btnNext}</button>
           </div>
         `;
       } else if (state.currentIdx === 4) {
+        const followText = (node.followUpOpts.find((o) => o.val === state.followUpChoice) || {}).text || "";
+        const costLine = state.wastedCost === 0
+          ? node.certZeroMsg
+          : `${state.wastedCost.toLocaleString('fi-FI')} € (${state.wastedHrs} h, ${state.trapCount} kpl)`;
         bodyHtml = state.finished
           ? `
             <div class="certificate">
               <h2 style="margin-top:0;color:#86efac;">${node.certTitle}</h2>
               <div class="cert-student">${node.certStudentLabel} ${escapeHtml(state.studentName)}</div>
               <p>${node.certBody}</p>
+              <div class="cert-meta">
+                <div><strong>${node.certFollowLabel}</strong> ${escapeHtml(followText)}</div>
+                <div style="margin-top:6px;"><strong>${node.certCostLabel}</strong> ${escapeHtml(costLine)}</div>
+              </div>
               <p style="font-size:0.85rem;color:var(--muted);">${new Date().toLocaleString()}</p>
               <div class="btn-row" style="justify-content:center;">
                 <button type="button" class="btn success" onclick="window.print()">${dict.btnPrint}</button>
@@ -1008,6 +1418,10 @@
                 <input type="checkbox" id="n05-rpm" ${state.verifyRpmOk ? "checked" : ""} />
                 <span>${node.rpmCheckLabel}</span>
               </label>
+              <label for="n05-followup" style="margin-top:12px;">${node.followUpLabel}</label>
+              <select id="n05-followup" onchange="state.followUpChoice=this.value">
+                ${node.followUpOpts.map((o) => `<option value="${o.val}" ${state.followUpChoice===o.val?'selected':''}>${o.text}</option>`).join("")}
+              </select>
             </div>
             <div class="btn-row">
               <button type="button" class="btn primary" onclick="verifyN05()">${dict.btnVerify}</button>
